@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zypp Electric | EV Technician Training</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --z-green:#00C853;
+  --z-green-dark:#00A843;
+  --z-green-light:#69F0AE;
+  --z-green-pale:#E8F5E9;
+  --z-green-glow:rgba(0,200,83,0.18);
+  --z-green-mist:rgba(0,200,83,0.07);
+  --white:#FFFFFF;
+  --off-white:#F7FBF8;
+  --gray-50:#F0F4F1;
+  --gray-100:#E2EAE4;
+  --gray-200:#C6D6C9;
+  --gray-300:#9CB5A0;
+  --gray-400:#6B8F70;
+  --gray-500:#4A6B4F;
+  --gray-600:#2D4A31;
+  --gray-700:#1C3020;
+  --gray-800:#111F14;
+  --gray-900:#080F09;
+  --text-primary:#0D1F10;
+  --text-secondary:#3D5C42;
+  --text-muted:#6B8F70;
+  --text-light:#9CB5A0;
+  --border-light:rgba(0,200,83,0.15);
+  --border-medium:rgba(0,200,83,0.25);
+  --shadow-sm:0 1px 3px rgba(0,0,0,0.06),0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md:0 4px 16px rgba(0,0,0,0.08),0 2px 4px rgba(0,0,0,0.05);
+  --shadow-lg:0 8px 32px rgba(0,0,0,0.10),0 4px 8px rgba(0,0,0,0.06);
+  --shadow-green:0 4px 20px rgba(0,200,83,0.20);
+  --shadow-green-lg:0 8px 40px rgba(0,200,83,0.28);
+  --radius-sm:8px;
+  --radius-md:12px;
+  --radius-lg:16px;
+  --radius-xl:24px;
+  --radius-pill:999px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;font-family:'Inter','Noto Sans Devanagari',sans-serif;background:var(--white);color:var(--text-primary);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+/* ── SPLASH ── */
+#splash{position:fixed;inset:0;background:linear-gradient(160deg,#00130A 0%,#003318 50%,#001A0C 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;gap:0;transition:opacity 0.6s}
+.splash-zypp-logo{display:flex;flex-direction:column;align-items:center;gap:16px;margin-bottom:36px}
+.splash-logo-ring{width:88px;height:88px;border-radius:50%;background:linear-gradient(135deg,var(--z-green),var(--z-green-dark));display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 12px rgba(0,200,83,0.12),0 0 0 24px rgba(0,200,83,0.06);animation:splash-pulse 2.4s ease-in-out infinite}
+@keyframes splash-pulse{0%,100%{box-shadow:0 0 0 12px rgba(0,200,83,0.12),0 0 0 24px rgba(0,200,83,0.06)}50%{box-shadow:0 0 0 16px rgba(0,200,83,0.18),0 0 0 32px rgba(0,200,83,0.09)}}
+.splash-bolt{font-size:40px;line-height:1}
+.splash-brand{text-align:center}
+.splash-brand-name{font-size:32px;font-weight:800;color:var(--white);letter-spacing:-0.5px;line-height:1}
+.splash-brand-name span{color:var(--z-green)}
+.splash-brand-sub{font-size:11px;font-weight:500;color:rgba(255,255,255,0.4);letter-spacing:3px;text-transform:uppercase;margin-top:4px}
+.splash-title{text-align:center;margin-bottom:36px}
+.splash-title h2{font-size:18px;font-weight:600;color:rgba(255,255,255,0.85);margin-bottom:4px}
+.splash-title p{font-size:12px;color:rgba(255,255,255,0.4)}
+.splash-loader{width:200px;height:2px;background:rgba(255,255,255,0.08);border-radius:var(--radius-pill);overflow:hidden}
+.splash-loader-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--z-green),var(--z-green-light));border-radius:var(--radius-pill);transition:width 0.1s linear}
+.splash-status{font-size:11px;color:rgba(255,255,255,0.3);margin-top:12px;min-height:16px;text-align:center}
+
+/* ── APP SHELL ── */
+#app{display:none;min-height:100vh;flex-direction:column;background:var(--off-white)}
+
+/* ── TOP BAR ── */
+.topbar{background:var(--white);border-bottom:1px solid var(--border-light);padding:0 16px;height:56px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:200;box-shadow:var(--shadow-sm)}
+.topbar-logo-wrap{display:flex;align-items:center;gap:10px}
+.topbar-logo-mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--z-green),var(--z-green-dark));display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 2px 8px rgba(0,200,83,0.3);flex-shrink:0}
+.topbar-brand{line-height:1.1}
+.topbar-brand-name{font-size:15px;font-weight:800;color:var(--text-primary);letter-spacing:-0.3px}
+.topbar-brand-name span{color:var(--z-green)}
+.topbar-brand-sub{font-size:9.5px;font-weight:500;color:var(--text-muted);letter-spacing:0.3px}
+.topbar-spacer{flex:1}
+.lang-toggle{display:flex;background:var(--gray-50);border:1px solid var(--border-light);border-radius:var(--radius-pill);padding:3px;gap:2px}
+.lang-btn{padding:4px 10px;border-radius:var(--radius-pill);border:none;font-size:10px;font-weight:600;cursor:pointer;transition:all 0.18s;background:transparent;color:var(--text-muted)}
+.lang-btn.active{background:var(--z-green);color:var(--white);box-shadow:0 1px 4px rgba(0,200,83,0.3)}
+
+/* ── PROGRESS STRIPE ── */
+.progress-stripe{height:2px;background:var(--gray-100);overflow:hidden}
+.progress-stripe-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--z-green),var(--z-green-light));transition:width 0.5s cubic-bezier(0.4,0,0.2,1)}
+
+/* ── PAGES ── */
+.page{display:none}.page.active{display:flex;flex-direction:column}
+.scrollable{overflow-y:auto;flex:1;padding-bottom:72px}
+
+/* ── HOME HERO ── */
+.home-hero{background:linear-gradient(160deg,#00130A 0%,#003B1A 60%,#004A20 100%);padding:28px 20px 32px;position:relative;overflow:hidden}
+.home-hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2300C853' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");pointer-events:none}
+.home-hero::after{content:'';position:absolute;top:-40px;right:-40px;width:200px;height:200px;background:radial-gradient(circle,rgba(0,200,83,0.15) 0%,transparent 70%);pointer-events:none}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:6px;background:rgba(0,200,83,0.15);border:1px solid rgba(0,200,83,0.25);border-radius:var(--radius-pill);padding:4px 12px;font-size:9.5px;font-weight:700;color:var(--z-green);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:14px}
+.hero-title{font-size:26px;font-weight:800;color:var(--white);line-height:1.25;letter-spacing:-0.5px;margin-bottom:8px}
+.hero-title span{color:var(--z-green)}
+.hero-subtitle{font-size:12.5px;color:rgba(255,255,255,0.55);line-height:1.6;margin-bottom:20px}
+.hero-stats-row{display:flex;gap:8px;flex-wrap:wrap}
+.hero-stat{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);border-radius:var(--radius-md);padding:8px 12px;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:60px}
+.hero-stat-num{font-size:18px;font-weight:800;color:var(--z-green);line-height:1}
+.hero-stat-label{font-size:9px;font-weight:500;color:rgba(255,255,255,0.4);letter-spacing:0.3px;text-align:center}
+
+/* ── AUDIO NOTICE ── */
+.audio-notice{margin:14px 16px 0;background:rgba(0,200,83,0.07);border:1px solid rgba(0,200,83,0.2);border-radius:var(--radius-md);padding:10px 14px;display:flex;align-items:center;gap:10px}
+.audio-notice-dot{width:8px;height:8px;border-radius:50%;background:var(--z-green);flex-shrink:0;animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+.audio-notice-text{font-size:11px;color:var(--gray-500);line-height:1.4}
+.audio-notice-text strong{color:var(--z-green-dark);font-weight:700}
+
+/* ── SECTION LABEL ── */
+.section-label{padding:18px 16px 10px;display:flex;align-items:center;justify-content:space-between}
+.section-label-text{font-size:11px;font-weight:700;color:var(--text-muted);letter-spacing:1.5px;text-transform:uppercase}
+.section-label-count{font-size:11px;font-weight:600;color:var(--z-green)}
+
+/* ── MODULE CARDS ── */
+.module-list{padding:0 12px;display:flex;flex-direction:column;gap:10px;padding-bottom:8px}
+.module-card{background:var(--white);border:1px solid var(--border-light);border-radius:var(--radius-lg);overflow:hidden;cursor:pointer;transition:all 0.22s cubic-bezier(0.4,0,0.2,1);position:relative}
+.module-card:hover{border-color:var(--z-green);transform:translateY(-2px);box-shadow:var(--shadow-green)}
+.module-card:active{transform:translateY(0);box-shadow:var(--shadow-sm)}
+.module-card-accent{position:absolute;top:0;left:0;width:3px;height:100%;border-radius:3px 0 0 3px}
+.module-card-inner{padding:14px 14px 14px 18px;display:flex;align-items:flex-start;gap:14px}
+.module-icon-box{width:48px;height:48px;border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;position:relative;overflow:hidden}
+.module-icon-box::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,0.1)}
+.module-info{flex:1;min-width:0}
+.module-name{font-size:14px;font-weight:700;color:var(--text-primary);letter-spacing:-0.2px;line-height:1.3}
+.module-name-hi{font-size:10.5px;color:var(--text-muted);margin-top:2px;line-height:1.4}
+.module-meta-row{display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap}
+.meta-chip{display:inline-flex;align-items:center;gap:4px;font-size:9.5px;font-weight:600;padding:3px 8px;border-radius:var(--radius-pill);letter-spacing:0.2px}
+.meta-chip.duration{background:var(--gray-50);color:var(--text-muted);border:1px solid var(--gray-100)}
+.meta-chip.lessons{background:rgba(0,200,83,0.08);color:var(--z-green-dark);border:1px solid rgba(0,200,83,0.15)}
+.meta-chip.done{background:rgba(0,200,83,0.12);color:var(--z-green-dark);border:1px solid rgba(0,200,83,0.2)}
+.module-arrow{color:var(--gray-200);font-size:16px;align-self:center;flex-shrink:0;transition:transform 0.2s}
+.module-card:hover .module-arrow{color:var(--z-green);transform:translateX(3px)}
+.module-progress-wrap{padding:0 18px 12px}
+.module-progress-track{height:3px;background:var(--gray-100);border-radius:var(--radius-pill);overflow:hidden}
+.module-progress-fill{height:100%;border-radius:var(--radius-pill);background:linear-gradient(90deg,var(--z-green),var(--z-green-light));transition:width 0.6s cubic-bezier(0.4,0,0.2,1)}
+.module-progress-label{font-size:9px;font-weight:600;color:var(--text-light);margin-top:5px;text-align:right}
+
+/* ── SUB-PAGE TOP BAR ── */
+.sub-topbar{background:var(--white);border-bottom:1px solid var(--border-light);padding:0 16px;height:52px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:150;box-shadow:var(--shadow-sm)}
+.back-btn{width:32px;height:32px;border-radius:var(--radius-sm);border:1px solid var(--border-light);background:var(--white);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text-secondary);font-size:14px;flex-shrink:0;transition:all 0.15s}
+.back-btn:hover{background:var(--gray-50);border-color:var(--z-green);color:var(--z-green)}
+.sub-title-block{flex:1;min-width:0}
+.sub-title-block h2{font-size:14px;font-weight:700;color:var(--text-primary);letter-spacing:-0.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub-title-block p{font-size:10px;color:var(--text-muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub-badge{width:28px;height:28px;border-radius:50%;background:rgba(0,200,83,0.1);border:1px solid rgba(0,200,83,0.25);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+
+/* ── TOPIC LIST ── */
+.topic-list-wrap{padding:12px}
+.topic-item{display:flex;align-items:center;gap:14px;padding:13px 14px;background:var(--white);border:1px solid var(--border-light);border-radius:var(--radius-md);cursor:pointer;transition:all 0.18s;margin-bottom:8px}
+.topic-item:hover{border-color:var(--z-green);box-shadow:var(--shadow-green);transform:translateX(2px)}
+.topic-num{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;border:2px solid var(--gray-100);color:var(--text-muted);transition:all 0.2s}
+.topic-num.done{background:var(--z-green);border-color:var(--z-green);color:var(--white)}
+.topic-num.current{background:rgba(0,200,83,0.1);border-color:var(--z-green);color:var(--z-green-dark)}
+.topic-info{flex:1;min-width:0}
+.topic-name{font-size:13px;font-weight:600;color:var(--text-primary);line-height:1.3}
+.topic-name-hi{font-size:10.5px;color:var(--text-muted);margin-top:2px}
+.topic-meta{display:flex;align-items:center;gap:6px;margin-top:6px}
+.topic-type-badge{font-size:9px;font-weight:700;padding:2px 7px;border-radius:var(--radius-pill);letter-spacing:0.3px;text-transform:uppercase}
+.topic-type-badge.video{background:rgba(239,68,68,0.08);color:#C0392B;border:1px solid rgba(239,68,68,0.2)}
+.topic-type-badge.audio{background:rgba(0,200,83,0.08);color:var(--z-green-dark);border:1px solid rgba(0,200,83,0.2)}
+.topic-type-badge.interactive{background:rgba(99,102,241,0.08);color:#4338CA;border:1px solid rgba(99,102,241,0.2)}
+.topic-type-badge.checklist{background:rgba(245,158,11,0.08);color:#B45309;border:1px solid rgba(245,158,11,0.2)}
+.topic-type-badge.quiz{background:rgba(168,85,247,0.08);color:#7C3AED;border:1px solid rgba(168,85,247,0.2)}
+.topic-dur{font-size:9.5px;color:var(--text-light)}
+.topic-arrow{color:var(--gray-200);font-size:14px;flex-shrink:0;transition:all 0.2s}
+.topic-item:hover .topic-arrow{color:var(--z-green);transform:translateX(3px)}
+.topic-item.done-item{opacity:0.75}
+
+/* ── LESSON VIEW ── */
+.lesson-hero-band{padding:20px 16px;background:linear-gradient(135deg,#003B1A,#005220);border-bottom:1px solid rgba(0,200,83,0.15)}
+.lesson-hero-emoji-wrap{width:52px;height:52px;border-radius:var(--radius-md);background:rgba(0,200,83,0.15);border:1px solid rgba(0,200,83,0.25);display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:12px}
+.lesson-hero-band h3{font-size:19px;font-weight:700;color:var(--white);letter-spacing:-0.3px;margin-bottom:4px}
+.lesson-hero-band p{font-size:12px;color:rgba(255,255,255,0.5);line-height:1.6}
+
+/* ── AUDIO PLAYER ── */
+.audio-player-card{margin:14px 16px;background:var(--white);border:1px solid var(--border-medium);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-sm)}
+.audio-header{padding:12px 14px 10px;border-bottom:1px solid var(--border-light);display:flex;align-items:center;gap:8px}
+.audio-header-dot{width:6px;height:6px;border-radius:50%;background:var(--z-green)}
+.audio-header-label{font-size:10.5px;font-weight:700;color:var(--text-secondary);letter-spacing:0.5px;text-transform:uppercase}
+.audio-tts-pill{margin-left:auto;display:flex;align-items:center;gap:4px;background:rgba(0,200,83,0.08);border:1px solid rgba(0,200,83,0.2);border-radius:var(--radius-pill);padding:3px 9px;font-size:9.5px;font-weight:600;color:var(--z-green-dark)}
+.audio-body{padding:14px}
+.audio-controls-row{display:flex;align-items:center;gap:14px}
+.play-btn{width:46px;height:46px;border-radius:50%;background:var(--z-green);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:17px;color:var(--white);flex-shrink:0;transition:all 0.2s;box-shadow:var(--shadow-green)}
+.play-btn:hover{transform:scale(1.08);box-shadow:var(--shadow-green-lg)}
+.play-btn.playing{background:var(--gray-800);animation:pulse-btn 1.5s ease-in-out infinite}
+@keyframes pulse-btn{0%,100%{box-shadow:0 0 0 0 rgba(0,200,83,0.3)}50%{box-shadow:0 0 0 10px rgba(0,200,83,0)}}
+.waveform{display:flex;align-items:center;gap:2.5px;height:30px;flex:1}
+.wbar{width:3px;border-radius:2px;background:var(--gray-100);transition:height 0.08s ease}
+.wbar.active{background:var(--z-green)}
+.audio-preview{font-size:10.5px;color:var(--text-muted);line-height:1.6;margin-top:8px;padding:10px;background:var(--gray-50);border-radius:var(--radius-sm);border-left:2px solid var(--z-green)}
+.audio-controls-footer{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.audio-ctrl-label{font-size:10px;color:var(--text-light);font-weight:500}
+.ctrl-btn{padding:4px 10px;border-radius:var(--radius-pill);border:1px solid var(--border-light);background:var(--white);color:var(--text-secondary);font-size:10px;font-weight:600;cursor:pointer;transition:all 0.15s}
+.ctrl-btn:hover{border-color:var(--z-green);color:var(--z-green-dark)}
+.ctrl-btn.active{background:var(--z-green);border-color:var(--z-green);color:var(--white)}
+
+/* ── VIDEO SECTION ── */
+.video-block{margin:0 16px 14px}
+.block-title{font-size:10px;font-weight:700;color:var(--text-muted);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--border-light);display:flex;align-items:center;gap:8px}
+.block-title::before{content:'';width:3px;height:14px;background:var(--z-green);border-radius:2px}
+.video-player-card{background:var(--white);border:1px solid var(--border-light);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-sm)}
+.video-player-wrap{position:relative;aspect-ratio:16/9;background:#0a1a0a}
+.video-player-wrap video{width:100%;height:100%;object-fit:cover}
+.video-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:linear-gradient(160deg,rgba(0,20,8,0.9),rgba(0,40,15,0.85));cursor:pointer;transition:all 0.2s}
+.video-overlay:hover{background:linear-gradient(160deg,rgba(0,20,8,0.75),rgba(0,40,15,0.7))}
+.video-overlay.hidden{display:none}
+.video-play-circle{width:64px;height:64px;border-radius:50%;background:var(--z-green);display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 0 0 12px rgba(0,200,83,0.15),var(--shadow-green-lg);transition:all 0.2s}
+.video-overlay:hover .video-play-circle{transform:scale(1.08)}
+.video-title-ov{font-size:13px;color:var(--white);text-align:center;padding:0 20px;font-weight:600}
+.video-upload-row{padding:12px 14px;border-top:1px solid var(--border-light);display:flex;align-items:center;gap:10px}
+.upload-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;background:var(--gray-50);border:1px dashed var(--gray-200);border-radius:var(--radius-sm);color:var(--text-muted);font-size:11px;cursor:pointer;transition:all 0.2s;font-family:inherit;font-weight:500}
+.upload-btn:hover{border-color:var(--z-green);color:var(--z-green-dark);background:rgba(0,200,83,0.04)}
+.video-prompt-box{margin-top:10px;background:rgba(99,102,241,0.04);border:1px solid rgba(99,102,241,0.15);border-radius:var(--radius-md);padding:12px}
+.video-prompt-label{font-size:9.5px;font-weight:700;color:#4338CA;letter-spacing:0.5px;text-transform:uppercase;margin-bottom:6px}
+.video-prompt-text{font-size:10.5px;color:var(--text-muted);line-height:1.6;max-height:120px;overflow:auto}
+.copy-prompt-btn{margin-top:8px;display:inline-flex;align-items:center;gap=5px;padding:5px 12px;background:var(--white);border:1px solid rgba(99,102,241,0.3);border-radius:var(--radius-pill);font-size:10px;font-weight:600;color:#4338CA;cursor:pointer;font-family:inherit;transition:all 0.15s}
+.copy-prompt-btn:hover{background:rgba(99,102,241,0.08)}
+
+/* ── CONTENT SECTIONS ── */
+.content-block{padding:0 16px 12px}
+.info-card{background:var(--white);border:1px solid var(--border-light);border-radius:var(--radius-md);padding:13px 14px;margin-bottom:9px;box-shadow:var(--shadow-sm)}
+.info-card.hl{border-left:3px solid var(--z-green);border-left-width:3px}
+.info-card.warn{border-left:3px solid #F59E0B}
+.info-card.danger{border-left:3px solid #EF4444}
+.info-card.success{border-left:3px solid var(--z-green);background:rgba(0,200,83,0.03)}
+.card-tag{font-size:9.5px;font-weight:700;padding:2px 8px;border-radius:var(--radius-pill);display:inline-flex;align-items:center;gap=4px;margin-bottom:7px;letter-spacing:0.3px}
+.card-tag.info{background:rgba(0,200,83,0.1);color:var(--z-green-dark)}
+.card-tag.warn{background:rgba(245,158,11,0.1);color:#92400E}
+.card-tag.danger{background:rgba(239,68,68,0.1);color:#991B1B}
+.card-tag.success{background:rgba(0,200,83,0.12);color:var(--z-green-dark)}
+.card-text{font-size:12.5px;line-height:1.7;color:var(--text-secondary)}
+.card-text-hi{font-size:12.5px;line-height:1.7;color:var(--text-primary);font-weight:500;margin-bottom:3px}
+.step-list{display:flex;flex-direction:column;gap:9px}
+.step-item{display:flex;gap:12px;align-items:flex-start}
+.step-num{width:26px;height:26px;border-radius:50%;background:var(--z-green);color:var(--white);display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:700;flex-shrink:0;margin-top:1px}
+.step-text{flex:1;font-size:12.5px;line-height:1.6;color:var(--text-secondary)}
+
+/* ── CHECKLIST ── */
+.checklist{display:flex;flex-direction:column;gap:7px}
+.check-item{display:flex;align-items:flex-start;gap:12px;padding:10px 13px;background:var(--white);border:1px solid var(--border-light);border-radius:var(--radius-md);cursor:pointer;transition:all 0.18s;box-shadow:var(--shadow-sm)}
+.check-item:hover{border-color:var(--z-green);box-shadow:var(--shadow-green)}
+.check-item.checked{border-color:var(--z-green);background:rgba(0,200,83,0.04)}
+.check-box{width:20px;height:20px;border-radius:5px;border:2px solid var(--gray-200);display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;margin-top:1px;transition:all 0.18s}
+.check-item.checked .check-box{background:var(--z-green);border-color:var(--z-green);color:var(--white)}
+.check-label{font-size:12.5px;line-height:1.5;color:var(--text-primary)}
+.check-label small{display:block;color:var(--text-muted);font-size:10.5px;margin-top:2px}
+
+/* ── MULTIMETER SIM ── */
+.mm-sim-wrap{background:#0A1A0A;border:2px solid #1A3A1A;border-radius:var(--radius-lg);padding:16px;text-align:center}
+.mm-display{background:#081208;border:2px solid #143214;border-radius:var(--radius-sm);padding:12px;font-family:'Courier New',monospace;font-size:32px;font-weight:700;color:#00FF41;text-align:center;margin-bottom:14px;text-shadow:0 0 12px rgba(0,255,65,0.6);min-height:62px;display:flex;align-items:center;justify-content:center}
+.mm-mode-label{font-size:10px;color:#00C853;text-align:left;margin-bottom:8px;font-family:'Courier New',monospace}
+.mm-btn-row{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:12px}
+.mm-btn{padding:7px 11px;border-radius:var(--radius-sm);background:#0F2810;border:1px solid #1A4A1A;color:#00C853;font-size:10.5px;cursor:pointer;transition:all 0.15s;font-family:'Inter',sans-serif;font-weight:500}
+.mm-btn:hover,.mm-btn.active{background:#003B00;border-color:var(--z-green);color:var(--z-green-light)}
+.mm-meas-label{font-size:9px;color:#1A4A1A;margin:8px 0 6px;text-align:left;font-family:'Courier New',monospace}
+.mm-probe-note{font-size:9px;color:#143214;margin-top:10px}
+
+/* ── QUIZ ── */
+.quiz-q-wrap{padding:14px 16px}
+.quiz-num{font-size:9.5px;font-weight:700;color:var(--text-light);letter-spacing:1px;text-transform:uppercase;margin-bottom:10px}
+.quiz-question{font-size:14.5px;font-weight:700;color:var(--text-primary);line-height:1.5;margin-bottom:4px}
+.quiz-question-hi{font-size:12px;color:var(--text-muted);margin-bottom:16px;line-height:1.5}
+.quiz-options{display:flex;flex-direction:column;gap:8px}
+.quiz-opt{display:flex;align-items:center;gap=12px;padding:12px 14px;background:var(--white);border:1.5px solid var(--border-light);border-radius:var(--radius-md);cursor:pointer;font-size:13px;font-weight:500;color:var(--text-secondary);transition:all 0.18s;gap:12px;box-shadow:var(--shadow-sm)}
+.quiz-opt:hover{border-color:var(--z-green);background:rgba(0,200,83,0.03);color:var(--text-primary)}
+.quiz-opt.correct{border-color:var(--z-green);background:rgba(0,200,83,0.07);color:var(--z-green-dark)}
+.quiz-opt.wrong{border-color:#EF4444;background:rgba(239,68,68,0.06);color:#991B1B}
+.quiz-opt-icon{font-size:14px;flex-shrink:0}
+.quiz-feedback{margin-top:12px;padding:12px 14px;border-radius:var(--radius-md);font-size:12px;line-height:1.6;font-weight:500}
+.quiz-feedback.correct{background:rgba(0,200,83,0.07);border:1px solid rgba(0,200,83,0.25);color:var(--z-green-dark)}
+.quiz-feedback.wrong{background:rgba(239,68,68,0.06);border:1px solid rgba(239,68,68,0.2);color:#991B1B}
+.quiz-score-card{background:var(--white);border:1px solid var(--border-medium);border-radius:var(--radius-xl);padding:30px 20px;text-align:center;margin:16px;box-shadow:var(--shadow-md)}
+.quiz-score-pct{font-size:56px;font-weight:900;color:var(--z-green);letter-spacing:-2px;line-height:1}
+.quiz-score-sub{font-size:13px;color:var(--text-muted);margin-top:4px}
+.quiz-score-status{font-size:16px;font-weight:700;margin-top:14px}
+
+/* ── CTA BAR ── */
+.lesson-cta{padding:12px 16px;display:flex;gap:9px;position:sticky;bottom:0;background:var(--white);border-top:1px solid var(--border-light);box-shadow:0 -4px 16px rgba(0,0,0,0.05)}
+.btn-primary{flex:1;padding:13px;background:var(--z-green);color:var(--white);border:none;border-radius:var(--radius-md);font-weight:700;font-size:13.5px;cursor:pointer;transition:all 0.2s;font-family:inherit;letter-spacing:-0.2px;box-shadow:var(--shadow-green)}
+.btn-primary:hover{background:var(--z-green-dark);box-shadow:var(--shadow-green-lg)}
+.btn-secondary{padding:13px 16px;background:var(--white);color:var(--text-secondary);border:1.5px solid var(--border-medium);border-radius:var(--radius-md);font-weight:600;font-size:13px;cursor:pointer;font-family:inherit;transition:all 0.15s}
+.btn-secondary:hover{border-color:var(--z-green);color:var(--z-green-dark)}
+
+/* ── BOTTOM NAV ── */
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:var(--white);border-top:1px solid var(--border-light);display:flex;padding-bottom:env(safe-area-inset-bottom,0);box-shadow:0 -2px 20px rgba(0,0,0,0.07);z-index:200}
+.bnav-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:9px 4px 7px;cursor:pointer;border:none;background:transparent;color:var(--text-light);font-size:9.5px;font-weight:600;gap:3px;transition:color 0.18s;font-family:inherit;letter-spacing:0.2px}
+.bnav-icon{font-size:19px;line-height:1;transition:transform 0.2s}
+.bnav-item.active{color:var(--z-green)}
+.bnav-item.active .bnav-icon{transform:translateY(-1px)}
+
+/* ── PROGRESS PAGE ── */
+.progress-overview{margin:14px 16px;background:linear-gradient(135deg,#003B1A,#005220);border-radius:var(--radius-xl);padding:24px 20px;text-align:center;position:relative;overflow:hidden}
+.progress-overview::before{content:'';position:absolute;top:-30px;right:-30px;width:120px;height:120px;border-radius:50%;background:rgba(0,200,83,0.1);pointer-events:none}
+.progress-pct{font-size:52px;font-weight:900;color:var(--z-green);letter-spacing:-2px;line-height:1}
+.progress-label{font-size:12px;color:rgba(255,255,255,0.5);margin-top:4px}
+.progress-bar-big{height:6px;background:rgba(255,255,255,0.1);border-radius:var(--radius-pill);margin-top:16px;overflow:hidden}
+.progress-bar-big-fill{height:100%;border-radius:var(--radius-pill);background:linear-gradient(90deg,var(--z-green),var(--z-green-light));transition:width 0.6s cubic-bezier(0.4,0,0.2,1)}
+.module-progress-row{padding:0 16px;display:flex;flex-direction:column;gap:9px}
+.mod-prog-card{background:var(--white);border:1px solid var(--border-light);border-radius:var(--radius-md);padding:13px 14px;box-shadow:var(--shadow-sm)}
+.mod-prog-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.mod-prog-icon{font-size:20px}
+.mod-prog-info{flex:1}
+.mod-prog-name{font-size:12.5px;font-weight:700;color:var(--text-primary)}
+.mod-prog-name-hi{font-size:10px;color:var(--text-muted)}
+.mod-prog-count{font-size:11.5px;font-weight:700;color:var(--z-green)}
+.mod-prog-track{height:4px;background:var(--gray-100);border-radius:var(--radius-pill);overflow:hidden}
+.mod-prog-fill{height:100%;border-radius:var(--radius-pill);transition:width 0.6s cubic-bezier(0.4,0,0.2,1)}
+.badges-row{padding:0 16px;margin-top:14px}
+.badges-title{font-size:10.5px;font-weight:700;color:var(--text-muted);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px}
+.badges-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.badge-card{padding:12px;background:var(--white);border:1px solid var(--border-light);border-radius:var(--radius-md);text-align:center;transition:all 0.18s}
+.badge-card.earned{border-color:var(--z-green);background:rgba(0,200,83,0.04)}
+.badge-icon-wrap{font-size:24px;margin-bottom:5px;opacity:0.4;transition:opacity 0.2s}
+.badge-card.earned .badge-icon-wrap{opacity:1}
+.badge-name{font-size:10px;font-weight:600;color:var(--text-muted);line-height:1.3}
+.badge-card.earned .badge-name{color:var(--z-green-dark)}
+
+/* ── TOOLS PAGE ── */
+.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:0 16px}
+.tool-card{background:var(--white);border:1px solid var(--border-light);border-radius:var(--radius-md);padding:14px;text-align:center;cursor:pointer;transition:all 0.2s;box-shadow:var(--shadow-sm)}
+.tool-card:hover{border-color:var(--z-green);box-shadow:var(--shadow-green);transform:translateY(-2px)}
+.tool-icon{font-size:26px;margin-bottom:6px}
+.tool-name{font-size:11.5px;font-weight:700;color:var(--text-primary)}
+.tool-name-hi{font-size:10px;color:var(--text-muted);margin-top:2px}
+.tool-detail-wrap{padding:0 16px 12px;margin-top:12px}
+.ref-table{width:100%;border-collapse:collapse;font-size:11.5px}
+.ref-table th{padding:6px 8px;text-align:left;font-size:10px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;background:var(--gray-50);border-bottom:1px solid var(--border-light)}
+.ref-table td{padding:7px 8px;border-bottom:1px solid var(--border-light);color:var(--text-secondary)}
+.fault-row{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--border-light);font-size:11.5px}
+.fault-code{font-weight:800;color:#EF4444;min-width:36px;font-size:12px}
+.fault-hi{flex:1;font-weight:600;color:var(--text-primary)}
+.fault-en{font-size:10px;color:var(--text-muted)}
+.wire-row{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--border-light);font-size:11.5px}
+.wire-swatch{width:16px;height:16px;border-radius:50%;border:2px solid rgba(0,0,0,0.1);flex-shrink:0}
+.safety-rule-row{padding:7px 0;border-bottom:1px solid rgba(239,68,68,0.1);font-size:11.5px}
+.safety-rule-hi{font-weight:700;color:#991B1B}
+.safety-rule-en{color:var(--text-muted);font-size:10.5px;margin-top:1px}
+
+/* ── BADGE POPUP ── */
+.badge-popup{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--white);border:1.5px solid var(--z-green);border-radius:var(--radius-xl);padding:16px 24px;text-align:center;z-index:999;transition:transform 0.45s cubic-bezier(0.34,1.56,0.64,1);box-shadow:var(--shadow-green-lg);min-width:220px}
+.badge-popup.show{transform:translateX(-50%) translateY(0)}
+.badge-popup-eyebrow{font-size:9px;font-weight:700;color:var(--z-green);letter-spacing:2px;text-transform:uppercase;margin-bottom:4px}
+.badge-popup-icon{font-size:38px;margin-bottom:4px}
+.badge-popup-name{font-size:14.5px;font-weight:700;color:var(--text-primary)}
+.badge-popup-sub{font-size:10px;color:var(--text-muted);margin-top:2px}
+
+/* ── VIDEO PROMPTS PAGE ── */
+.vp-how-card{margin:14px 16px;background:var(--white);border:1px solid var(--border-medium);border-radius:var(--radius-lg);padding:16px;box-shadow:var(--shadow-sm)}
+.vp-tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.vp-tool-pill{background:rgba(99,102,241,0.06);border:1px solid rgba(99,102,241,0.15);border-radius:var(--radius-md);padding:9px 11px}
+.vp-tool-name{font-size:11px;font-weight:700;color:#3730A3}
+.vp-tool-desc{font-size:9.5px;color:var(--text-muted);margin-top:2px}
+.vp-steps-row{display:flex;gap:8px;margin:14px 16px 0}
+.vp-step{flex:1;background:var(--white);border:1px solid var(--border-light);border-radius:var(--radius-md);padding:11px;text-align:center;box-shadow:var(--shadow-sm)}
+.vp-step-num{width:24px;height:24px;border-radius:50%;background:var(--z-green);color:var(--white);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 7px}
+.vp-step-text{font-size:10px;font-weight:600;color:var(--text-secondary);line-height:1.4}
+.vp-prompt-card{margin:0 16px;background:var(--white);border:1px solid var(--border-light);border-radius:var(--radius-lg);padding:14px;margin-bottom:10px;box-shadow:var(--shadow-sm)}
+.vp-prompt-head{display:flex;align-items:center;gap=10px;gap:10px;margin-bottom:10px}
+.vp-prompt-module{font-size:9px;font-weight:700;color:var(--z-green-dark);background:rgba(0,200,83,0.1);border:1px solid rgba(0,200,83,0.2);border-radius:var(--radius-pill);padding:2px 8px}
+.vp-prompt-title{font-size:13px;font-weight:700;color:var(--text-primary);margin-top:4px}
+.vp-prompt-text{font-size:10px;color:var(--text-muted);line-height:1.7;background:var(--gray-50);border-radius:var(--radius-sm);padding:10px;max-height:140px;overflow:auto;white-space:pre-wrap;border-left:2px solid rgba(99,102,241,0.3)}
+.tts-not-supported{background:rgba(239,68,68,0.06);border:1px solid rgba(239,68,68,0.2);border-radius:var(--radius-sm);padding:10px 12px;font-size:11px;color:#991B1B;margin-bottom:10px}
+
+/* ── UTILITY ── */
+.zypp-divider{height:1px;background:var(--border-light);margin:4px 16px}
+.pb80{padding-bottom:80px}
+</style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+  <div class="splash-zypp-logo">
+    <div class="splash-logo-ring"><div class="splash-bolt">⚡</div></div>
+    <div class="splash-brand">
+      <div class="splash-brand-name">Zypp <span>Electric</span></div>
+      <div class="splash-brand-sub">EV Technician Training</div>
+    </div>
+  </div>
+  <div class="splash-title">
+    <h2>OJT Skill Gap Module</h2>
+    <p>ईवी तकनीशियन प्रशिक्षण कार्यक्रम</p>
+  </div>
+  <div class="splash-loader"><div class="splash-loader-fill" id="splashProgress"></div></div>
+  <div class="splash-status" id="loadMsg">Initializing training system...</div>
+</div>
+
+<!-- APP -->
+<div id="app">
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="topbar-logo-wrap">
+      <div class="topbar-logo-mark">⚡</div>
+      <div class="topbar-brand">
+        <div class="topbar-brand-name">Zypp <span>Electric</span></div>
+        <div class="topbar-brand-sub" id="topSubtitle">EV Fleet Training</div>
+      </div>
+    </div>
+    <div class="topbar-spacer"></div>
+    <div class="lang-toggle">
+      <button class="lang-btn active" onclick="setLang('bi')" id="lbBi">HI+EN</button>
+      <button class="lang-btn" onclick="setLang('en')" id="lbEn">EN</button>
+      <button class="lang-btn" onclick="setLang('hi')" id="lbHi">हिं</button>
+    </div>
+  </div>
+  <div class="progress-stripe"><div class="progress-stripe-fill" id="topProgress"></div></div>
+
+  <!-- HOME PAGE -->
+  <div class="page active" id="pageHome">
+    <div class="scrollable pb80">
+      <div class="home-hero">
+        <div class="hero-eyebrow">🎓 OJT Program · Skill Gap Reduction</div>
+        <div class="hero-title">EV Fleet Technician<br><span>Masterclass</span></div>
+        <div class="hero-subtitle">बैटरी, मोटर, वायरिंग, चार्जर — हर चीज़ सीखें। आज से शुरू करें।<br><span style="font-size:11px;opacity:0.6">Battery, Motor, Wiring, Charger — Learn Everything. Start Today.</span></div>
+        <div class="hero-stats-row">
+          <div class="hero-stat"><div class="hero-stat-num">6</div><div class="hero-stat-label">Modules</div></div>
+          <div class="hero-stat"><div class="hero-stat-num">🔊</div><div class="hero-stat-label">Live Audio</div></div>
+          <div class="hero-stat"><div class="hero-stat-num">50+</div><div class="hero-stat-label">Skills</div></div>
+          <div class="hero-stat"><div class="hero-stat-num">6</div><div class="hero-stat-label">Badges</div></div>
+        </div>
+      </div>
+      <div class="audio-notice">
+        <div class="audio-notice-dot"></div>
+        <div class="audio-notice-text"><strong>Real Audio Active</strong> — Browser Text-to-Speech में Hindi + English आवाज़ें। हर lesson में play button दबाएं।</div>
+      </div>
+      <div class="section-label">
+        <span class="section-label-text">Training Modules</span>
+        <span class="section-label-count" id="homeModuleCount">6 Modules</span>
+      </div>
+      <div class="module-list" id="moduleGrid"></div>
+    </div>
+  </div>
+
+  <!-- MODULE PAGE -->
+  <div class="page" id="pageModule">
+    <div class="sub-topbar">
+      <button class="back-btn" onclick="goHome()">←</button>
+      <div class="sub-title-block">
+        <h2 id="modViewTitle">Module</h2>
+        <p id="modViewSub">Topics</p>
+      </div>
+      <div class="sub-badge" id="modCompleteBadge" style="display:none">✅</div>
+    </div>
+    <div class="scrollable">
+      <div class="topic-list-wrap" id="topicList"></div>
+    </div>
+  </div>
+
+  <!-- LESSON PAGE -->
+  <div class="page" id="pageLesson">
+    <div class="sub-topbar">
+      <button class="back-btn" onclick="goModuleBack()">←</button>
+      <div class="sub-title-block">
+        <h2 id="lessonViewTitle">Lesson</h2>
+        <p id="lessonViewSub">Module</p>
+      </div>
+    </div>
+    <div class="scrollable" id="lessonContent"></div>
+  </div>
+
+  <!-- QUIZ PAGE -->
+  <div class="page" id="pageQuiz">
+    <div class="sub-topbar">
+      <button class="back-btn" onclick="goModuleBack()">←</button>
+      <div class="sub-title-block">
+        <h2 id="quizTitle">Quiz</h2>
+        <p id="quizSub">Test your knowledge</p>
+      </div>
+    </div>
+    <div class="scrollable" id="quizContent"></div>
+  </div>
+
+  <!-- PROGRESS PAGE -->
+  <div class="page" id="pageProgress">
+    <div class="sub-topbar">
+      <div style="width:32px"></div>
+      <div class="sub-title-block"><h2>My Progress / मेरी प्रगति</h2></div>
+    </div>
+    <div class="scrollable pb80" id="progressContent"></div>
+  </div>
+
+  <!-- TOOLS PAGE -->
+  <div class="page" id="pageTools">
+    <div class="sub-topbar">
+      <div style="width:32px"></div>
+      <div class="sub-title-block"><h2>Quick Tools / त्वरित टूल्स</h2></div>
+    </div>
+    <div class="scrollable pb80" id="toolsContent"></div>
+  </div>
+
+  <!-- VIDEO PROMPTS PAGE -->
+  <div class="page" id="pageVideoPrompts">
+    <div class="sub-topbar">
+      <button class="back-btn" onclick="goHome()">←</button>
+      <div class="sub-title-block"><h2>Video Prompts Guide</h2><p>वीडियो बनाने की गाइड</p></div>
+    </div>
+    <div class="scrollable pb80" id="videoPromptsContent"></div>
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <div class="bottom-nav" id="bottomNav">
+    <button class="bnav-item active" onclick="showPage('Home')" id="bnHome">
+      <span class="bnav-icon">🏠</span>Home
+    </button>
+    <button class="bnav-item" onclick="showPage('Tools')" id="bnTools">
+      <span class="bnav-icon">🔧</span>Tools
+    </button>
+    <button class="bnav-item" onclick="showPage('Progress')" id="bnProgress">
+      <span class="bnav-icon">📊</span>Progress
+    </button>
+    <button class="bnav-item" onclick="showPage('VideoPrompts')" id="bnVideoPrompts">
+      <span class="bnav-icon">🎬</span>Videos
+    </button>
+  </div>
+
+</div>
+
+<!-- BADGE POPUP -->
+<div class="badge-popup" id="badgePopup">
+  <div class="badge-popup-eyebrow">🏆 Badge Unlocked!</div>
+  <div class="badge-popup-icon" id="bpIcon">⭐</div>
+  <div class="badge-popup-name" id="bpName">Achievement</div>
+  <div class="badge-popup-sub">Keep learning to unlock more!</div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════
+// TTS ENGINE
+// ═══════════════════════════════════════════
+let ttsSupported=false,ttsVoices=[],hindiVoice=null,englishVoice=null,currentUtterance=null,isSpeaking=false,speechRate=1.0,currentAudioBtn=null,waveAnimInterval=null;
+function initTTS(){
+  if(!('speechSynthesis' in window)){ttsSupported=false;return;}
+  ttsSupported=true;
+  function loadVoices(){
+    ttsVoices=window.speechSynthesis.getVoices();
+    hindiVoice=ttsVoices.find(v=>v.lang.startsWith('hi'))||ttsVoices.find(v=>v.name.toLowerCase().includes('hindi'))||null;
+    englishVoice=ttsVoices.find(v=>v.lang==='en-IN')||ttsVoices.find(v=>v.lang.startsWith('en-GB'))||ttsVoices.find(v=>v.lang.startsWith('en'))||null;
+  }
+  loadVoices();
+  if(window.speechSynthesis.onvoiceschanged!==undefined)window.speechSynthesis.onvoiceschanged=loadVoices;
+  setTimeout(loadVoices,500);
+}
+function speakText(text,lang,btnEl,waveEl){
+  if(!ttsSupported){alert('Audio not supported. Try Chrome or Edge.');return;}
+  if(isSpeaking){
+    window.speechSynthesis.cancel();
+    if(currentAudioBtn){currentAudioBtn.textContent='▶';currentAudioBtn.classList.remove('playing');}
+    stopWaveAnim();
+    if(currentAudioBtn===btnEl){isSpeaking=false;currentAudioBtn=null;return;}
+  }
+  const utter=new SpeechSynthesisUtterance(text);
+  utter.rate=speechRate;utter.pitch=1.0;
+  if(lang==='hi'&&hindiVoice){utter.voice=hindiVoice;utter.lang='hi-IN';}
+  else if(lang==='en'&&englishVoice){utter.voice=englishVoice;utter.lang='en-IN';}
+  else{utter.lang=lang==='hi'?'hi-IN':'en-IN';}
+  btnEl.textContent='⏸';btnEl.classList.add('playing');
+  isSpeaking=true;currentAudioBtn=btnEl;currentUtterance=utter;
+  startWaveAnim(waveEl);
+  utter.onend=()=>{isSpeaking=false;btnEl.textContent='▶';btnEl.classList.remove('playing');stopWaveAnim();currentAudioBtn=null;};
+  utter.onerror=()=>{isSpeaking=false;btnEl.textContent='▶';btnEl.classList.remove('playing');stopWaveAnim();currentAudioBtn=null;};
+  window.speechSynthesis.speak(utter);
+}
+function stopWaveAnim(){if(waveAnimInterval){clearInterval(waveAnimInterval);waveAnimInterval=null;}document.querySelectorAll('.wbar').forEach(b=>{b.style.height='5px';b.classList.remove('active');});}
+function startWaveAnim(waveEl){
+  if(!waveEl)return;let t=0;
+  waveAnimInterval=setInterval(()=>{t++;const bars=waveEl.querySelectorAll('.wbar');bars.forEach((b,i)=>{const h=5+Math.abs(Math.sin(t*0.3+i*0.5))*20+Math.random()*5;b.style.height=h+'px';b.classList.add('active');});},80);
+}
+function speakThis(lang,contentKey,btnEl,waveEl){const script=AUDIO_SCRIPTS[contentKey];if(!script)return;speakText(lang==='hi'?script.hi:script.en,lang,btnEl,waveEl);}
+function setSpeed(rate){speechRate=rate;document.querySelectorAll('.ctrl-btn[data-rate]').forEach(b=>b.classList.toggle('active',parseFloat(b.dataset.rate)===rate));}
+
+// ═══════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════
+const MODULES=[
+  {id:'battery',icon:'🔋',color:'#00C853',grad:'linear-gradient(135deg,#003B1A,#00622A)',
+   name:'Battery & BMS',nameHi:'बैटरी और BMS की पूरी जानकारी',duration:'90 min',
+   badge:{icon:'🔋',name:'Battery Master / बैटरी मास्टर'},
+   lessons:[
+     {id:'b1',type:'video+audio',icon:'📹',title:'Battery Pack Introduction',titleHi:'बैटरी पैक का परिचय',duration:'8 min',content:'battery_intro'},
+     {id:'b2',type:'audio',icon:'🔊',title:'BMS – Battery Management System',titleHi:'BMS क्या है और कैसे काम करता है',duration:'10 min',content:'bms_deep'},
+     {id:'b3',type:'interactive',icon:'🎮',title:'Cell Types: NMC vs LFP vs NCA',titleHi:'सेल के प्रकार और पहचान',duration:'12 min',content:'cell_types'},
+     {id:'b4',type:'checklist',icon:'✅',title:'Battery Health Check',titleHi:'बैटरी हेल्थ जाँच',duration:'15 min',content:'battery_health'},
+     {id:'b5',type:'quiz',icon:'❓',title:'Battery Quiz',titleHi:'बैटरी टेस्ट',duration:'10 min',content:'quiz_battery'}
+   ]},
+  {id:'motor',icon:'⚙️',color:'#6366F1',grad:'linear-gradient(135deg,#2E1065,#4338CA)',
+   name:'Motor & Controller',nameHi:'मोटर, कंट्रोलर और एक्सेलेरेटर',duration:'80 min',
+   badge:{icon:'⚙️',name:'Motor Expert / मोटर विशेषज्ञ'},
+   lessons:[
+     {id:'m1',type:'video+audio',icon:'📹',title:'BLDC Motor Fundamentals',titleHi:'BLDC मोटर की बुनियादी जानकारी',duration:'10 min',content:'motor_intro'},
+     {id:'m2',type:'audio',icon:'🔊',title:'Motor Controller & Wiring',titleHi:'मोटर कंट्रोलर और वायरिंग',duration:'12 min',content:'controller'},
+     {id:'m3',type:'interactive',icon:'🎮',title:'Accelerator & Hall Sensors',titleHi:'एक्सेलेरेटर और हॉल सेंसर',duration:'15 min',content:'accelerator'},
+     {id:'m4',type:'quiz',icon:'❓',title:'Motor Quiz',titleHi:'मोटर टेस्ट',duration:'8 min',content:'quiz_motor'}
+   ]},
+  {id:'wiring',icon:'🔌',color:'#F59E0B',grad:'linear-gradient(135deg,#451A03,#92400E)',
+   name:'Wiring & Multimeter',nameHi:'वायरिंग और मल्टीमीटर से जाँच',duration:'70 min',
+   badge:{icon:'⚡',name:'Wiring Pro / वायरिंग प्रो'},
+   lessons:[
+     {id:'w1',type:'interactive',icon:'🎮',title:'Multimeter Complete Guide',titleHi:'मल्टीमीटर से वोल्टेज और वायर जाँचना',duration:'18 min',content:'multimeter'},
+     {id:'w2',type:'audio',icon:'🔊',title:'Wire Fault Detection',titleHi:'वायर की खराबी कैसे पहचानें',duration:'10 min',content:'wire_fault'},
+     {id:'w3',type:'checklist',icon:'✅',title:'Connector & Harness Check',titleHi:'कनेक्टर और हार्नेस जाँच',duration:'12 min',content:'connector_check'},
+     {id:'w4',type:'quiz',icon:'❓',title:'Wiring Quiz',titleHi:'वायरिंग टेस्ट',duration:'8 min',content:'quiz_wiring'}
+   ]},
+  {id:'charger',icon:'⚡',color:'#06B6D4',grad:'linear-gradient(135deg,#083344,#0E7490)',
+   name:'Charger & Dock',nameHi:'चार्जर, डॉक और चार्जिंग सिस्टम',duration:'60 min',
+   badge:{icon:'⚡',name:'Charger Tech / चार्जर तकनीशियन'},
+   lessons:[
+     {id:'c1',type:'video+audio',icon:'📹',title:'Charger Types & Dock System',titleHi:'चार्जर के प्रकार और डॉकिंग सिस्टम',duration:'10 min',content:'charger_intro'},
+     {id:'c2',type:'interactive',icon:'🎮',title:'Charger Fault Diagnosis',titleHi:'चार्जर की खराबी पहचानना',duration:'15 min',content:'charger_fault'},
+     {id:'c3',type:'quiz',icon:'❓',title:'Charger Quiz',titleHi:'चार्जर टेस्ट',duration:'8 min',content:'quiz_charger'}
+   ]},
+  {id:'inspection',icon:'🔍',color:'#EF4444',grad:'linear-gradient(135deg,#450A0A,#991B1B)',
+   name:'Scooter Inspection',nameHi:'स्कूटर की पूरी जाँच और खराबी दूर करना',duration:'90 min',
+   badge:{icon:'🔍',name:'Inspector Pro / इंस्पेक्टर प्रो'},
+   lessons:[
+     {id:'i1',type:'checklist',icon:'✅',title:'50-Point Inspection',titleHi:'50-पॉइंट जाँच चेकलिस्ट',duration:'20 min',content:'full_inspection'},
+     {id:'i2',type:'audio',icon:'🔊',title:'Fault Codes & Solutions',titleHi:'खराबी कोड और समाधान',duration:'15 min',content:'fault_codes'},
+     {id:'i3',type:'quiz',icon:'❓',title:'Inspection Quiz',titleHi:'इंस्पेक्शन टेस्ट',duration:'10 min',content:'quiz_inspection'}
+   ]},
+  {id:'safety',icon:'🛡️',color:'#00C853',grad:'linear-gradient(135deg,#022C22,#064E3B)',
+   name:'Electrical Safety',nameHi:'इलेक्ट्रिकल सेफ्टी — जान बचाओ',duration:'45 min',
+   badge:{icon:'🛡️',name:'Safety Champion / सेफ्टी चैंपियन'},
+   lessons:[
+     {id:'s1',type:'video+audio',icon:'📹',title:'PPE & Electrical Safety',titleHi:'PPE और इलेक्ट्रिकल सेफ्टी के नियम',duration:'10 min',content:'safety_intro'},
+     {id:'s2',type:'checklist',icon:'✅',title:'Pre-Work Safety Checklist',titleHi:'काम से पहले सेफ्टी चेकलिस्ट',duration:'8 min',content:'safety_check'},
+     {id:'s3',type:'quiz',icon:'❓',title:'Safety Quiz',titleHi:'सेफ्टी टेस्ट',duration:'8 min',content:'quiz_safety'}
+   ]}
+];
+
+const AUDIO_SCRIPTS={
+  battery_intro:{hi:`नमस्ते! आज हम सीखेंगे ई-वी बैटरी पैक के बारे में। एक ई-वी बैटरी पैक कई cells से मिलकर बना होता है। ये cells दो तरीकों से जुड़े होते हैं - series में और parallel में। Series connection से voltage बढ़ती है, और parallel connection से capacity बढ़ती है। उदाहरण के लिए, बीस S चार P मतलब बीस cells series में और चार cells parallel में। हर lithium ion cell की nominal voltage तीन point छह volt होती है।`,en:`Hello! Today we learn about EV battery packs. A battery pack consists of multiple cells connected in series and parallel. Series connection increases voltage, parallel increases capacity. 20S4P means 20 cells in series and 4 in parallel. Each lithium-ion cell has 3.6 volts nominal. Never short circuit the battery!`},
+  bms_deep:{hi:`BMS यानी Battery Management System, battery का दिमाग है। यह cells को balance करता है। Over-charge और over-discharge से बचाता है। Temperature monitor करता है। और fault codes generate करता है। BMS के मुख्य fault codes हैं - OV यानी Over Voltage, UV यानी Under Voltage, OT यानी Over Temperature, और SC यानी Short Circuit।`,en:`BMS or Battery Management System is the brain of the battery. It balances cells, protects from overcharge and over-discharge, monitors temperature, and generates fault codes. Main fault codes: OV Over Voltage, UV Under Voltage, OT Over Temperature, SC Short Circuit.`},
+  cell_types:{hi:`ई-वी scooters में तीन मुख्य प्रकार की lithium-ion cells होती हैं। पहली - NMC। दूसरी - LFP यानी Lithium Iron Phosphate जो सबसे safe होती है। तीसरी - NCA। LFP cell की life तीन हज़ार से पाँच हज़ार cycles होती है।`,en:`EV scooters use three main cell types. NMC, Nickel Manganese Cobalt, 3.6V nominal. LFP, Lithium Iron Phosphate, 3.2V nominal, 3000 to 5000 cycle life, safest option. NCA, highest energy density but shorter life.`},
+  battery_health:{hi:`Battery health check एक systematic process है। पहला step - visual inspection। दूसरा step - voltage check। तीसरा step - BMS fault codes पढ़ें। चौथा step - cell balance जाँचें। Maximum और minimum cell voltage का अंतर सौ milli volt से कम होना चाहिए। SoH अस्सी percent से कम हो तो battery replace करें।`,en:`Battery health check: Step 1 visual inspection. Step 2 voltage check with multimeter. Step 3 read BMS fault codes. Step 4 check cell balance under 100mV. Step 5 capacity test. If SoH below 80 percent, replace the battery.`},
+  motor_intro:{hi:`ई-वी scooters में BLDC motor लगी होती है। इसके तीन मुख्य भाग हैं। पहला - Stator, जिसमें copper windings होती हैं, तीन phases U, V, W। दूसरा - Rotor। तीसरा - Hall Sensors, ये तीन sensors rotor की position detect करते हैं।`,en:`EV scooters use BLDC motors. Three main parts: Stator with copper windings in three phases U, V and W. Rotor with permanent magnets. Hall Sensors detect rotor position and send signals to the controller.`},
+  controller:{hi:`Motor controller ई-वी का दिल है। यह battery से DC power लेता है और BLDC motor को तीन-phase AC power देता है। Controller में MOSFET switches होती हैं। अगर controller बहुत गर्म हो तो power कम हो जाती है।`,en:`The motor controller takes DC power from battery and delivers 3-phase AC to the BLDC motor. Modern controllers use FOC algorithm. MOSFET switches do the power switching. If controller overheats it reduces power, called thermal derating.`},
+  accelerator:{hi:`Accelerator throttle में एक hall sensor होता है। जब throttle छोड़ा हुआ हो तो signal होती है शून्य point आठ से एक volt। जब throttle पूरा दबाया हो तो signal होती है चार point शून्य से चार point दो volt।`,en:`The accelerator throttle hall sensor outputs a voltage signal. At idle 0.8 to 1.0 volts. At full throttle 4.0 to 4.2 volts. Supply is 5 volts. Slowly twist throttle and voltage should rise smoothly.`},
+  multimeter:{hi:`Multimeter ई-वी technician का सबसे ज़रूरी tool है। DC voltage के लिए - V और straight line symbol चुनें। Resistance measure करते समय circuit में power कभी नहीं होनी चाहिए।`,en:`Multimeter is the most essential tool. For DC voltage select V with straight line. For continuity select beep symbol. Never measure resistance in a live circuit.`},
+  wire_fault:{hi:`Wire faults तीन प्रकार की होती हैं। पहली - Open Circuit। दूसरी - Short Circuit। तीसरी - High Resistance Connection। खराबी खोजने के लिए पहले visual inspection करें।`,en:`Wire faults: Open Circuit, broken wire, no continuity beep. Short Circuit, fuse blows, resistance zero. High Resistance Connection, corroded connector, excess voltage drop. Start with visual inspection.`},
+  connector_check:{hi:`Connectors ई-वी के सबसे कमज़ोर हिस्से होते हैं। Main battery connector पर जलने के निशान देखें। Hall sensor connector पाँच-pin होता है।`,en:`Connectors are the weakest parts of EVs. Check main battery connector for burn marks. Hall sensor connector is 5-pin. Accelerator connector is 3-pin. Check all pins for corrosion.`},
+  charger_intro:{hi:`ई-वी scooters में दो प्रकार के chargers होते हैं। पहला - Onboard Charger। दूसरा - Dock Charger। ध्यान रखें - गलत charger कभी मत लगाएं।`,en:`EV scooters have two charger types. Onboard Charger built into the scooter, takes 220V AC, gives DC output. Dock Charger at hub, higher power 10 to 30 amps. Never use wrong charger voltage!`},
+  charger_fault:{hi:`Charger की सामान्य खराबियाँ - No Output, Wrong Voltage, Overheating। Fault find करने के step - पहले AC power supply जाँचें, फिर fuse, फिर DC output voltage मापें।`,en:`Common charger faults: No Output check AC fuse. Wrong Voltage check charger model. Overheating check ventilation. Steps: check AC supply, then fuse, measure DC output, check battery port.`},
+  full_inspection:{hi:`Scooter की पूरी जाँच पचास points पर होती है। Electrical, Battery, Motor, Mechanical, और Safety Systems - पाँच भागों में।`,en:`Complete scooter inspection covers 50 points. Electrical, Battery, Motor, Mechanical, and Safety Systems. Check each point carefully and note in repair sheet.`},
+  fault_codes:{hi:`हर ई-वी में fault codes होते हैं। E शून्य एक battery voltage low, E शून्य तीन motor fault, E शून्य पाँच controller overheat, E शून्य सात throttle error, E शून्य नौ BMS fault।`,en:`Common fault codes: E01 battery voltage low, E03 motor fault, E05 controller overheat, E07 throttle error, E09 BMS fault. Always note fault code, then systematically diagnose.`},
+  safety_intro:{hi:`Electrical safety सबसे ज़रूरी है। बिना PPE के कभी काम मत करो। पाँच ज़रूरी items - insulated gloves, safety glasses, safety shoes, insulated tools, non-conductive mat।`,en:`Electrical safety is the most important. Never work without PPE. Five essential items: insulated gloves minimum 1000 volt rated, safety glasses, safety shoes, insulated tools, non-conductive mat. In emergency disconnect power first.`},
+  safety_check:{hi:`काम शुरू करने से पहले safety checklist complete करें। PPE पहना है, काम की जगह सूखी है, key ignition से निकाली है, main battery disconnect switch OFF है।`,en:`Complete safety checklist before starting. PPE worn, work area dry, key removed from ignition, main battery disconnect switch OFF, waited 2 minutes after power off for capacitors to discharge.`}
+};
+
+const QUIZZES={
+  quiz_battery:{title:'Battery & BMS Quiz',titleHi:'बैटरी और BMS टेस्ट',questions:[
+    {q:'A 20S4P battery pack with 3.6V cells — nominal voltage?',qHi:'20S4P battery pack में 3.6V cells — nominal voltage?',options:['48V','72V','60V','36V'],correct:1,explanation:'20 × 3.6V = 72V. P adds capacity, not voltage.'},
+    {q:'BMS fault code "OT" means:',qHi:'BMS fault code "OT" का मतलब:',options:['Over Temperature','Over Time','Open Terminal','Output Trouble'],correct:0,explanation:'OT = Over Temperature. BMS cuts off to protect battery.'},
+    {q:'Battery replacement needed when SoH drops below:',qHi:'Battery replace करें जब SoH हो:',options:['90%','70%','80%','60%'],correct:2,explanation:'Replace battery when SoH below 80%.'},
+    {q:'Cell voltage difference in healthy pack should be:',qHi:'Healthy pack में cell voltage difference:',options:['<500mV','<100mV','<1V','<10mV'],correct:1,explanation:'Less than 100mV difference. More = imbalance.'},
+    {q:'LFP cells are safest because:',qHi:'LFP cells सबसे safe क्यों हैं?',options:['Higher voltage','No thermal runaway, longest life','Cheaper','Lighter weight'],correct:1,explanation:'LFP has 3000-5000 cycle life and no thermal runaway risk.'}
+  ]},
+  quiz_motor:{title:'Motor & Controller Quiz',titleHi:'मोटर और कंट्रोलर टेस्ट',questions:[
+    {q:'BLDC stands for:',qHi:'BLDC का मतलब है:',options:['Battery Load DC','Brushless DC','Battery Level Discharge Control','Big Load DC'],correct:1,explanation:'BLDC = Brushless DC motor. No brushes = longer life.'},
+    {q:'Hall sensors in EV motor detect:',qHi:'Hall sensors का काम:',options:['Temperature','Rotor position for commutation','Battery charge','Speed only'],correct:1,explanation:'Hall sensors detect rotor position (H1,H2,H3) for proper commutation.'},
+    {q:'Motor vibrates and jerks. Most likely cause:',qHi:'Motor vibrate और jerk करे:',options:['Low battery','Hall sensor failure','High temperature','Overloaded'],correct:1,explanation:'Hall sensor failure = incorrect commutation = vibration and jerking.'},
+    {q:'Accelerator signal at idle should be:',qHi:'Idle पर accelerator signal:',options:['0V','2.5V','0.8-1.0V','4.5V'],correct:2,explanation:'0.8-1.0V at idle, rises to 4.0-4.2V at full throttle.'}
+  ]},
+  quiz_wiring:{title:'Wiring & Multimeter Quiz',titleHi:'वायरिंग और मल्टीमीटर टेस्ट',questions:[
+    {q:'To measure 72V battery voltage, set multimeter to:',qHi:'72V battery measure करने के लिए:',options:['AC 200V','DC 200V range','Resistance 200Ω','Current 10A'],correct:1,explanation:'DC Voltage (V⎓) on 200V range. Range must exceed measured voltage.'},
+    {q:'No beep in continuity test means:',qHi:'Continuity test में beep नहीं = ',options:['Wire is good','Wire broken (open circuit)','High resistance','Multimeter wrong'],correct:1,explanation:'No beep = broken wire = open circuit. Beep = connected.'},
+    {q:'NEVER measure resistance when:',qHi:'Resistance कभी मत मापो जब:',options:['Circuit off','Circuit live (powered on)','Battery disconnected','Components cool'],correct:1,explanation:'Never measure resistance in live circuit. Power must be OFF.'},
+    {q:'Voltage drop >0.2V across connector under load means:',qHi:'Load में connector पर >0.2V drop:',options:['Normal','High resistance connection','Short circuit','Good connection'],correct:1,explanation:'Greater than 0.2V drop = high resistance = bad connection.'}
+  ]},
+  quiz_charger:{title:'Charger Quiz',titleHi:'चार्जर टेस्ट',questions:[
+    {q:'48V charger on 72V battery will:',qHi:'72V battery पर 48V charger:',options:['Overcharge','Undercharge','Work normally','Explode immediately'],correct:1,explanation:'48V charger cannot reach 72V full charge voltage = undercharging.'},
+    {q:'Red LED on charger usually indicates:',qHi:'Charger पर लाल LED = ',options:['Charge complete','Fault/Error','Normal charging','Standby'],correct:1,explanation:'Red LED = fault condition.'},
+    {q:'For Li-ion battery fire, use:',qHi:'Li-ion battery fire पर use करें:',options:['Water','CO2 or dry powder extinguisher','Wet cloth','Let it burn'],correct:1,explanation:'Never water on Li-ion fire! Use CO2 or dry powder extinguisher.'}
+  ]},
+  quiz_inspection:{title:'Inspection Quiz',titleHi:'इंस्पेक्शन टेस्ट',questions:[
+    {q:'Dashboard shows fault code E03. First step:',qHi:'E03 fault code दिखे। पहला कदम:',options:['Replace motor','Check hall sensors and phase wires','Replace controller','Charge battery'],correct:1,explanation:'E03 = Motor fault. Check hall sensors and phase wires first.'},
+    {q:'Battery SoH of 75% means:',qHi:'Battery SoH 75% का मतलब:',options:['Excellent condition','Needs replacement','75% charged','Normal'],correct:1,explanation:'SoH below 80% = replace battery. 25% capacity lost.'}
+  ]},
+  quiz_safety:{title:'Safety Quiz',titleHi:'सेफ्टी टेस्ट',questions:[
+    {q:'Someone gets electric shock from EV. First action:',qHi:'Electric shock लगे। पहला कदम:',options:['Pull person directly','Disconnect power first, then help','Call doctor and wait','Pour water'],correct:1,explanation:'Never touch shock victim directly. First disconnect power.'},
+    {q:'After turning off EV, wait ___ before touching capacitor components:',qHi:'Power off के बाद ___ रुको:',options:['5 seconds','30 seconds','2 minutes','10 minutes'],correct:2,explanation:'Wait at least 2 minutes for capacitors to discharge safely.'},
+    {q:'Minimum glove insulation rating near EV battery:',qHi:'EV battery के पास gloves की minimum rating:',options:['100V','500V','1000V','10000V'],correct:2,explanation:'Minimum 1000V rated gloves required near EV batteries.'}
+  ]}
+};
+
+const CONTENT={
+  battery_intro:{emoji:'🔋',titleEn:'Battery Pack Introduction',titleHi:'बैटरी पैक का परिचय',sections:[
+    {type:'info',title:'Key Concepts / मुख्य बातें',items:[
+      {style:'hl',label:'ℹ️ Battery Pack Structure',en:'Battery pack = Cells in Series (voltage) × Parallel (capacity). 20S4P = 20 series × 4 parallel.',hi:'Battery pack = Series (voltage) × Parallel (capacity)। 20S4P = 20 series × 4 parallel।'},
+      {style:'',label:'🔋 Cell Voltages',en:'Li-ion cell: 3.6V nominal, 4.2V max, 2.5V min. 20 cells × 3.6V = 72V pack.',hi:'Li-ion cell: 3.6V nominal, 4.2V max, 2.5V min। 20 × 3.6V = 72V pack।'},
+      {style:'danger',label:'⚠️ NEVER Short Circuit',en:'Even a small short on battery can cause fire. Always disconnect before working.',hi:'Battery पर short circuit = आग। काम से पहले disconnect करें।'}
+    ]},
+    {type:'steps',title:'Battery Inspection Steps',steps:[
+      {en:'Visual check: swelling, cracks, corrosion on case.',hi:'Visual check: case पर swelling, cracks, corrosion।'},
+      {en:'Measure voltage with multimeter. Full charge = max voltage.',hi:'Multimeter से voltage मापें।'},
+      {en:'Check all connectors for oxidation or loose connections.',hi:'सभी connectors पर oxidation जाँचें।'},
+      {en:'Check BMS indicator lights for fault codes.',hi:'BMS की lights से fault codes देखें।'},
+      {en:'Record battery temperature. Normal: 15-45°C.',hi:'Battery temperature note करें। Normal: 15-45°C।'}
+    ]}
+  ]},
+  bms_deep:{emoji:'🧠',titleEn:'BMS – Battery Management System',titleHi:'BMS क्या है और कैसे काम करता है',sections:[
+    {type:'info',title:'BMS Functions',items:[
+      {style:'hl',label:'⚖️ Cell Balancing',en:'BMS equalizes all cell voltages. Imbalanced cells reduce capacity and cause early failure.',hi:'BMS सभी cells की voltage बराबर करता है।'},
+      {style:'',label:'🌡️ Thermal Protection',en:'BMS cuts charging/discharging if temp exceeds limits (>60°C or <0°C).',hi:'Temperature safe limits से बाहर हो तो BMS बंद करता है।'},
+      {style:'danger',label:'🚨 BMS Fault Codes',en:'OV=Over Voltage, UV=Under Voltage, OT=Over Temperature, OC=Over Current, SC=Short Circuit.',hi:'OV=Over Voltage, UV=Under Voltage, OT=Over Temperature, SC=Short Circuit।'}
+    ]},
+    {type:'steps',title:'BMS Troubleshooting',steps:[
+      {en:'Connect diagnostic tool to BMS communication port.',hi:'BMS communication port से diagnostic tool जोड़ें।'},
+      {en:'Read fault codes — note error number and description.',hi:'Fault codes पढ़ें — error number note करें।'},
+      {en:'Check individual cell voltages using BMS data.',hi:'BMS data से individual cell voltages जाँचें।'},
+      {en:'OV/UV fault: check cell imbalance. OT fault: check cooling.',hi:'OV/UV: cell imbalance जाँचें। OT: cooling जाँचें।'},
+      {en:'Clear fault codes after repair and test again.',hi:'Repair के बाद fault codes clear करें।'}
+    ]}
+  ]},
+  cell_types:{emoji:'🔬',titleEn:'Cell Types: NMC vs LFP vs NCA',titleHi:'सेल के प्रकार और पहचान',sections:[
+    {type:'info',title:'Cell Chemistry',items:[
+      {style:'hl',label:'🟦 NMC (Nickel Manganese Cobalt)',en:'3.6V nominal | High energy | 1000-2000 cycles | Most EV scooters',hi:'3.6V nominal | High energy | 1000-2000 cycles | अधिकांश EV scooters'},
+      {style:'success',label:'🟩 LFP (Lithium Iron Phosphate)',en:'3.2V nominal | Medium energy | 3000-5000 cycles | Safest, no thermal runaway',hi:'3.2V nominal | 3000-5000 cycles | सबसे safe'},
+      {style:'',label:'🟨 NCA (Nickel Cobalt Aluminum)',en:'3.7V nominal | Highest energy | 500-1000 cycles | Premium EVs',hi:'3.7V nominal | सबसे ज़्यादा energy | Premium EVs'}
+    ]},
+    {type:'steps',title:'How to Identify Cell Type',steps:[
+      {en:'Check vehicle service manual or battery label.',hi:'Vehicle service manual या battery label देखें।'},
+      {en:'LFP: voltage stays flat ~3.2-3.3V. NMC: rises to 4.2V when charged.',hi:'LFP: voltage ~3.2-3.3V flat रहती है। NMC: 4.2V जाती है।'},
+      {en:'BMS cutoff: LFP min 2.5V, NMC min 3.0V.',hi:'BMS cutoff: LFP min 2.5V, NMC min 3.0V।'}
+    ]}
+  ]},
+  battery_health:{emoji:'💚',titleEn:'Battery Health Check Process',titleHi:'बैटरी हेल्थ जाँच की प्रक्रिया',sections:[
+    {type:'checklist',title:'Battery Health Checklist',items:[
+      {en:'Visual Inspection: swelling, cracks, leakage',hi:'Visual: swelling, cracks, leakage देखें'},
+      {en:'Case Temperature: should not exceed 45°C',hi:'Case Temperature: 45°C से ज़्यादा नहीं'},
+      {en:'Voltage Check: measure pack voltage with multimeter',hi:'Voltage Check: multimeter से pack voltage मापें'},
+      {en:'BMS Fault Codes: connect tool and read all faults',hi:'BMS Fault Codes: tool से सभी faults पढ़ें'},
+      {en:'Cell Balance: max-min cell voltage difference <100mV',hi:'Cell Balance: max-min voltage difference <100mV'},
+      {en:'Capacity Test: full charge then discharge, measure Ah',hi:'Capacity Test: charge-discharge करके Ah मापें'},
+      {en:'SoH Calculation: (Actual / Rated Capacity) × 100%',hi:'SoH: (Actual / Rated) × 100%'},
+      {en:'Connector Check: all terminals clean and tight',hi:'Connector: सभी terminals साफ और tight'}
+    ]}
+  ]},
+  motor_intro:{emoji:'⚙️',titleEn:'BLDC Motor Fundamentals',titleHi:'BLDC मोटर की बुनियादी जानकारी',sections:[
+    {type:'info',title:'Motor Parts',items:[
+      {style:'hl',label:'🔵 Stator',en:'Fixed part with copper windings. 3 phases: U, V, W. Creates rotating magnetic field.',hi:'Fixed part - copper windings। 3 phases: U, V, W।'},
+      {style:'',label:'🔴 Rotor',en:'Rotating part with permanent magnets. Hub motor: wheel rim IS the rotor.',hi:'Rotating part - permanent magnets। Hub motor में wheel rim ही rotor।'},
+      {style:'success',label:'🟡 Hall Sensors (H1,H2,H3)',en:'Detect rotor position, send signals to controller for commutation timing.',hi:'Rotor position detect करते हैं।'}
+    ]},
+    {type:'steps',title:'Motor Troubleshooting',steps:[
+      {en:'Phase resistance: U-V, V-W, W-U should be equal (±5%).',hi:'Phase resistance: U-V, V-W, W-U बराबर (±5%)।'},
+      {en:'Hall sensor supply: 5V between VCC and GND.',hi:'Hall sensor supply: VCC और GND के बीच 5V।'},
+      {en:'Hall sensor output: rotate wheel, signals should change 0→5V.',hi:'Hall sensor: wheel घुमाओ, signals 0→5V बदलें।'},
+      {en:'Motor vibrates/jerks: hall sensor failure or phase wire problem.',hi:'Motor vibrate/jerk: hall sensor failure।'},
+      {en:'Motor temperature should not exceed 100°C under load.',hi:'Motor temperature: load में 100°C से ज़्यादा नहीं।'}
+    ]}
+  ]},
+  controller:{emoji:'🎛️',titleEn:'Motor Controller & Wiring',titleHi:'मोटर कंट्रोलर और वायरिंग',sections:[
+    {type:'info',title:'Controller Parts',items:[
+      {style:'hl',label:'💡 Power Stage (MOSFETs)',en:'MOSFETs convert DC to 3-phase AC for motor.',hi:'MOSFETs DC को 3-phase AC में convert करते हैं।'},
+      {style:'',label:'🧮 Control MCU & FOC',en:'Microcontroller runs FOC (Field Oriented Control) algorithm.',hi:'Microcontroller FOC algorithm चलाता है।'},
+      {style:'warn',label:'🌡️ Thermal Protection',en:'Controller has heatsink. If overheated it derates power.',hi:'Controller में heatsink। ज़्यादा गर्म = power कम।'}
+    ]},
+    {type:'steps',title:'Controller Fault Diagnosis',steps:[
+      {en:'Check battery voltage at controller input terminals.',hi:'Controller input terminals पर battery voltage जाँचें।'},
+      {en:'Check all fuses — main fuse and pre-charge fuse.',hi:'सभी fuses जाँचें।'},
+      {en:'Controller very hot: check if motor overloaded or cooling blocked.',hi:'Controller बहुत गर्म: motor overload या cooling blocked।'},
+      {en:'No motor rotation: check hall signals, phase wires, throttle input.',hi:'Motor नहीं चले: hall signals, phase wires जाँचें।'}
+    ]}
+  ]},
+  accelerator:{emoji:'🎚️',titleEn:'Accelerator & Hall Sensors',titleHi:'एक्सेलेरेटर और हॉल सेंसर की जाँच',sections:[
+    {type:'info',title:'Accelerator Hall Sensor',items:[
+      {style:'hl',label:'📊 Signal Range',en:'Idle released: 0.8-1.0V. Full throttle: 4.0-4.2V. Supply: 5V.',hi:'Idle: 0.8-1.0V। Full throttle: 4.0-4.2V। Supply: 5V।'},
+      {style:'danger',label:'🚨 Common Faults',en:'Signal stuck at 0V or 5V (sensor dead), signal jumps erratically (loose connector).',hi:'Signal 0V या 5V पर stuck (sensor dead)।'}
+    ]},
+    {type:'steps',title:'Accelerator Testing',steps:[
+      {en:'Set multimeter to DC Voltage, 20V range.',hi:'Multimeter: DC Voltage, 20V range।'},
+      {en:'Black probe on GND wire. Red probe on signal wire.',hi:'Black probe: GND। Red probe: Signal wire।'},
+      {en:'Ignition ON. Throttle released: expect 0.8-1.0V.',hi:'Ignition ON। Throttle छोड़ा: 0.8-1.0V।'},
+      {en:'Slowly twist throttle. Voltage should rise smoothly to 4.0-4.2V.',hi:'Throttle धीरे घुमाएं। Voltage smoothly 4.0-4.2V तक।'},
+      {en:'Not smooth or out of range: replace accelerator unit.',hi:'Smooth नहीं: accelerator replace करें।'}
+    ]}
+  ]},
+  multimeter:{emoji:'🔢',titleEn:'Multimeter Complete Guide',titleHi:'मल्टीमीटर से वोल्टेज और वायर जाँचना',sections:[
+    {type:'multimeter',title:'Interactive Multimeter Simulator'},
+    {type:'info',title:'Measurement Guide',items:[
+      {style:'hl',label:'⚡ DC Voltage (V⎓)',en:'Red → positive, Black → negative/GND. Range: 200V for 48-72V packs.',hi:'Red → positive, Black → negative/GND। 48-72V pack के लिए 200V range।'},
+      {style:'',label:'🔄 Resistance (Ω)',en:'ALWAYS disconnect power first! Measure motor phase resistance.',hi:'पहले power disconnect करें!'},
+      {style:'success',label:'🔔 Continuity',en:'Beep = wire connected. No beep = wire broken. Fast way to check fuses.',hi:'Beep = wire connected। No beep = wire टूटी।'},
+      {style:'danger',label:'⚠️ SAFETY',en:'NEVER measure current without clamp or current setting.',hi:'Current clamp/setting के बिना current मत मापें।'}
+    ]}
+  ]},
+  wire_fault:{emoji:'🔌',titleEn:'Wire Fault Detection',titleHi:'वायर की खराबी कैसे पहचानें',sections:[
+    {type:'info',title:'Types of Wire Faults',items:[
+      {style:'danger',label:'🚫 Open Circuit',en:'Wire broken. Continuity test: NO beep.',hi:'Wire टूटी। Continuity test: beep नहीं।'},
+      {style:'warn',label:'⚡ Short Circuit',en:'Two wires touching. Fuse blows, controller shuts down. Resistance = 0Ω.',hi:'दो wires छू रही हैं। Fuse blow। Resistance = 0Ω।'},
+      {style:'',label:'🌧️ High Resistance',en:'Corroded connector. Causes voltage drop under load.',hi:'Corroded connector। Load में voltage drop।'}
+    ]},
+    {type:'steps',title:'Fault Finding Method',steps:[
+      {en:'Visual inspection: burnt insulation, rodent damage, chafing marks.',hi:'Visual: जली insulation, rodent damage।'},
+      {en:'Wiggle test: gently wiggle wires while testing continuity.',hi:'Wiggle test: continuity करते हुए wires हिलाएं।'},
+      {en:'Voltage drop test: >0.2V drop under load = problem.',hi:'Voltage drop: load में >0.2V drop = problem।'},
+      {en:'Isolation test: wire to chassis ground resistance should be >1MΩ.',hi:'Isolation test: wire और chassis के बीच >1MΩ।'}
+    ]}
+  ]},
+  connector_check:{emoji:'🔗',titleEn:'Connector & Harness Check',titleHi:'कनेक्टर और हार्नेस की जाँच',sections:[
+    {type:'checklist',title:'Connector Checklist',items:[
+      {en:'Main battery connector: burn marks or melting?',hi:'Main battery connector: जलने के निशान?'},
+      {en:'Controller: all 3 phase wires secure and clean',hi:'Controller: सभी 3 phase wires secure'},
+      {en:'Hall sensor connector (5-pin): pins not corroded',hi:'Hall sensor connector (5-pin): corrosion नहीं'},
+      {en:'Accelerator connector (3-pin): signal wire continuity ok',hi:'Accelerator connector (3-pin): continuity ok'},
+      {en:'BMS connector (multi-pin): all pins present, not bent',hi:'BMS connector: सभी pins present'},
+      {en:'Charger port: no oxidation inside socket',hi:'Charger port: oxidation नहीं'},
+      {en:'Ground connections: all chassis ground points tight',hi:'Ground connections: सभी points tight'}
+    ]}
+  ]},
+  charger_intro:{emoji:'🔌',titleEn:'Charger Types & Dock System',titleHi:'चार्जर के प्रकार और डॉकिंग सिस्टम',sections:[
+    {type:'info',title:'Charger Types',items:[
+      {style:'hl',label:'🏠 Onboard Charger',en:'Built into scooter. AC 220V input → DC to battery. Usually 1-5A.',hi:'Scooter में built-in। AC 220V input → DC। आमतौर पर 1-5A।'},
+      {style:'',label:'🏢 Dock Charger',en:'At hub/station. Connects via bottom charging pins. Higher power 10-30A.',hi:'Hub/station पर। High power 10-30A। BMS से communication।'},
+      {style:'danger',label:'⚠️ NEVER mismatch!',en:'72V charger on 48V battery = DANGEROUS. 48V charger on 72V = undercharging.',hi:'72V charger 48V battery पर = खतरनाक!'}
+    ]},
+    {type:'steps',title:'Charger Fault Diagnosis',steps:[
+      {en:'LED status: Green = OK, Red = fault, No light = no power.',hi:'LED: Green = OK, Red = fault।'},
+      {en:'Measure output voltage with multimeter (should equal battery max voltage).',hi:'Output voltage मापें।'},
+      {en:'No output: check AC fuse, check AC supply (220-240V).',hi:'Output नहीं: AC fuse और AC supply जाँचें।'},
+      {en:'Wrong output voltage: internal charger fault, replace.',hi:'Output voltage गलत: charger replace।'}
+    ]}
+  ]},
+  charger_fault:{emoji:'⚡',titleEn:'Charger Fault Diagnosis',titleHi:'चार्जर की खराबी पहचानना',sections:[
+    {type:'info',title:'Charger Faults',items:[
+      {style:'danger',label:'🔴 No Output',en:'Check: AC fuse blown? AC supply present? Input connector ok?',hi:'जाँचें: AC fuse blown? AC supply है?'},
+      {style:'warn',label:'🟡 Wrong Voltage',en:'Too high or low. Check if correct charger model.',hi:'बहुत ज़्यादा या कम। Correct charger model?'},
+      {style:'',label:'🌡️ Overheating',en:'Charger shuts off. Check ventilation, clean heat sink.',hi:'Charger बंद। Ventilation जाँचें।'}
+    ]},
+    {type:'steps',title:'Systematic Fault Finding',steps:[
+      {en:'Check AC power supply: 230V at socket.',hi:'AC power: socket पर 230V।'},
+      {en:'Check charger input fuse with continuity test.',hi:'Charger input fuse जाँचें।'},
+      {en:'Measure DC output at charger terminals.',hi:'Charger terminals पर DC output मापें।'},
+      {en:'Check battery port for damage or corrosion.',hi:'Battery port पर damage जाँचें।'},
+      {en:'Check communication wires between charger and BMS.',hi:'Charger और BMS के बीच wires जाँचें।'}
+    ]}
+  ]},
+  full_inspection:{emoji:'🔍',titleEn:'50-Point Scooter Inspection',titleHi:'50-पॉइंट स्कूटर जाँच',sections:[
+    {type:'checklist',title:'⚡ Electrical (1-8)',items:[
+      {en:'Headlight: working, brightness OK',hi:'Headlight: काम कर रही'},
+      {en:'Tail & brake lights: both working',hi:'Tail और brake lights: दोनों काम'},
+      {en:'Turn indicators: all 4 working',hi:'Turn indicators: सभी 4 काम'},
+      {en:'Horn: working and audible',hi:'Horn: काम कर रहा'},
+      {en:'Dashboard: all readings visible',hi:'Dashboard: सभी readings दिख रहे'},
+      {en:'Throttle response: smooth, no jerking',hi:'Throttle: smooth, jerking नहीं'},
+      {en:'Regenerative braking: functional',hi:'Regenerative braking: functional'},
+      {en:'Key switch: proper ON/OFF',hi:'Key switch: proper ON/OFF'}
+    ]},
+    {type:'checklist',title:'🔋 Battery (9-16)',items:[
+      {en:'Battery SOC: accurate on dashboard',hi:'Battery SOC: dashboard पर accurate'},
+      {en:'Battery case: no swelling or damage',hi:'Battery case: swelling नहीं'},
+      {en:'Battery connector: secure and clean',hi:'Battery connector: secure और clean'},
+      {en:'BMS fault codes: no active faults',hi:'BMS fault codes: कोई fault नहीं'},
+      {en:'Charging port: clean, no corrosion',hi:'Charging port: clean'},
+      {en:'Battery temperature: normal (20-45°C)',hi:'Battery temperature: normal'},
+      {en:'Cell voltage balance: <100mV difference',hi:'Cell voltage balance: <100mV'},
+      {en:'Battery hold-down: secure mounting',hi:'Battery hold-down: secure'}
+    ]}
+  ]},
+  fault_codes:{emoji:'🚨',titleEn:'Common Fault Codes & Solutions',titleHi:'सामान्य खराबी कोड और समाधान',sections:[
+    {type:'info',title:'Fault Code Reference',items:[
+      {style:'danger',label:'E01/E02 – Battery Fault',en:'Check BMS communication, cell voltage imbalance, temperature.',hi:'BMS communication, cell imbalance, temperature जाँचें।'},
+      {style:'warn',label:'E03 – Motor Fault',en:'Check hall sensor signals, phase wire connections, motor temp.',hi:'Hall sensor signals, phase wires जाँचें।'},
+      {style:'',label:'E05 – Controller Overheat',en:'Allow cooling, check airflow around controller.',hi:'ठंडा होने दें, airflow जाँचें।'},
+      {style:'hl',label:'E07 – Throttle Error',en:'Check accelerator hall sensor voltage (0.8-4.2V). Check connector.',hi:'Accelerator hall sensor voltage जाँचें।'}
+    ]}
+  ]},
+  safety_intro:{emoji:'🛡️',titleEn:'PPE & Electrical Safety Rules',titleHi:'PPE और इलेक्ट्रिकल सेफ्टी के नियम',sections:[
+    {type:'info',title:'Required PPE',items:[
+      {style:'danger',label:'🧤 Insulated Gloves (Min 1000V)',en:'Mandatory near live battery. Check for holes before each use.',hi:'Live battery के पास अनिवार्य।'},
+      {style:'warn',label:'👓 Safety Glasses',en:'Protect from battery acid splash or arc flash.',hi:'Battery acid splash से बचाएं।'},
+      {style:'',label:'👟 Safety Shoes (Electrical rated)',en:'Never work in slippers near electrical systems.',hi:'Slippers में कभी काम नहीं।'},
+      {style:'success',label:'⚒️ Insulated Tools (1000V rated)',en:'All hand tools must be insulated. Never use bare metal near live systems.',hi:'सभी tools insulated।'}
+    ]},
+    {type:'steps',title:'Emergency Response',steps:[
+      {en:'Electric shock: DO NOT touch directly. First disconnect power.',hi:'Electric shock: सीधे मत छुओ। पहले power disconnect।'},
+      {en:'Use wooden stick or dry cloth to separate victim from wire.',hi:'लकड़ी या सूखे कपड़े से victim को अलग करो।'},
+      {en:'Call emergency 112 immediately.',hi:'तुरंत emergency 112 call करो।'},
+      {en:'Battery fire: CO2 or dry powder extinguisher. NEVER water on Li-ion.',hi:'Battery fire: CO2 या dry powder। पानी कभी नहीं।'}
+    ]}
+  ]},
+  safety_check:{emoji:'✅',titleEn:'Safety Checklist Before Work',titleHi:'काम से पहले सेफ्टी चेकलिस्ट',sections:[
+    {type:'checklist',title:'Pre-Work Safety',items:[
+      {en:'PPE on: gloves, glasses, safety shoes',hi:'PPE पहना: gloves, glasses, safety shoes'},
+      {en:'Work area dry — no water near electrical',hi:'काम की जगह सूखी'},
+      {en:'Key removed from ignition',hi:'Key ignition से निकाली'},
+      {en:'Main battery disconnect switch OFF',hi:'Main battery disconnect switch OFF'},
+      {en:'Waited 2 minutes after power off (capacitors)',hi:'Power off के बाद 2 मिनट रुके'},
+      {en:'Fire extinguisher accessible nearby',hi:'पास में fire extinguisher है'},
+      {en:'First aid kit location known',hi:'First aid kit की जगह पता है'},
+      {en:'If working alone: colleague knows your location',hi:'अकेले काम: colleague को location बताई'}
+    ]}
+  ]}
+};
+
+const videoURLs={};
+
+// ═══════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════
+let currentLang='bi',currentModule=null,currentLesson=null,currentQuiz=null,currentQuizQ=0,quizAnswered=[];
+let completedLessons=JSON.parse(localStorage.getItem('ev_completed')||'{}');
+let checklistState=JSON.parse(localStorage.getItem('ev_checklists')||'{}');
+
+// ═══════════════════════════════════════════
+// SPLASH
+// ═══════════════════════════════════════════
+(function(){
+  const msgs=['Initializing training system...','Loading audio engine...','Preparing Zypp modules...','Almost ready...'];
+  let p=0,mi=0;
+  const fill=document.getElementById('splashProgress');
+  const msg=document.getElementById('loadMsg');
+  const t=setInterval(()=>{
+    p+=2+Math.random()*3;
+    if(p>=100)p=100;
+    fill.style.width=p+'%';
+    mi=Math.floor(p/25);
+    msg.textContent=msgs[Math.min(mi,msgs.length-1)];
+    if(p>=100){
+      clearInterval(t);
+      setTimeout(()=>{
+        document.getElementById('splash').style.opacity='0';
+        setTimeout(()=>{
+          document.getElementById('splash').style.display='none';
+          const app=document.getElementById('app');
+          app.style.display='flex';
+          initTTS();
+          renderHome();
+          renderProgress();
+          renderTools();
+          renderVideoPromptsPage();
+          updateTopProgress();
+        },600);
+      },400);
+    }
+  },60);
+})();
+
+// ═══════════════════════════════════════════
+// LANG
+// ═══════════════════════════════════════════
+function setLang(l){
+  currentLang=l;
+  ['bi','en','hi'].forEach(x=>document.getElementById('lb'+x.charAt(0).toUpperCase()+x.slice(1)).classList.toggle('active',x===l));
+}
+
+// ═══════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page'+name).classList.add('active');
+  ['Home','Tools','Progress','VideoPrompts'].forEach(n=>{
+    const b=document.getElementById('bn'+n.replace('VideoPrompts','VideoPrompts'));
+    if(b)b.classList.toggle('active',n===name);
+  });
+  document.getElementById('bottomNav').style.display=['Home','Tools','Progress','VideoPrompts'].includes(name)?'flex':'none';
+  if(name==='Home'){renderHome();}
+  if(name==='Progress'){renderProgress();}
+  if(name==='Tools'){renderTools();}
+  if(name==='VideoPrompts'){renderVideoPromptsPage();}
+}
+function goHome(){showPage('Home');}
+function goModuleBack(){showPage('Module');}
+
+// ═══════════════════════════════════════════
+// HOME
+// ═══════════════════════════════════════════
+function renderHome(){
+  const grid=document.getElementById('moduleGrid');
+  grid.innerHTML=MODULES.map(m=>{
+    const done=m.lessons.filter(l=>completedLessons[l.id]).length;
+    const total=m.lessons.length;
+    const pct=Math.round((done/total)*100);
+    return `<div class="module-card" onclick="openModule('${m.id}')">
+      <div class="module-card-accent" style="background:${m.color}"></div>
+      <div class="module-card-inner">
+        <div class="module-icon-box" style="background:${m.grad}">${m.icon}</div>
+        <div class="module-info">
+          <div class="module-name">${m.name}</div>
+          <div class="module-name-hi">${m.nameHi}</div>
+          <div class="module-meta-row">
+            <span class="meta-chip duration">🕐 ${m.duration}</span>
+            <span class="meta-chip lessons">📖 ${total} lessons</span>
+            ${done>0?`<span class="meta-chip done">✅ ${done}/${total}</span>`:''}
+          </div>
+        </div>
+        <div class="module-arrow">›</div>
+      </div>
+      <div class="module-progress-wrap">
+        <div class="module-progress-track"><div class="module-progress-fill" style="width:${pct}%;background:${m.color}"></div></div>
+        <div class="module-progress-label">${pct===0?'Not started':pct===100?'✅ Completed!':pct+'% done'}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ═══════════════════════════════════════════
+// MODULE
+// ═══════════════════════════════════════════
+function openModule(id){
+  currentModule=MODULES.find(m=>m.id===id);
+  if(!currentModule)return;
+  document.getElementById('modViewTitle').textContent=currentModule.name;
+  document.getElementById('modViewSub').textContent=currentModule.nameHi;
+  const allDone=currentModule.lessons.every(l=>completedLessons[l.id]);
+  document.getElementById('modCompleteBadge').style.display=allDone?'flex':'none';
+  const list=document.getElementById('topicList');
+  const typeBadge=(t)=>({
+    'video+audio':'<span class="topic-type-badge video">📹 VIDEO+AUDIO</span>',
+    'audio':'<span class="topic-type-badge audio">🔊 AUDIO</span>',
+    'interactive':'<span class="topic-type-badge interactive">🎮 INTERACTIVE</span>',
+    'checklist':'<span class="topic-type-badge checklist">✅ CHECKLIST</span>',
+    'quiz':'<span class="topic-type-badge quiz">❓ QUIZ</span>'
+  }[t]||'');
+  list.innerHTML=currentModule.lessons.map((lesson,i)=>{
+    const done=completedLessons[lesson.id];
+    return `<div class="topic-item ${done?'done-item':''}" onclick="openLesson(${JSON.stringify(lesson).replace(/"/g,'&quot;')})">
+      <div class="topic-num ${done?'done':i===0&&!done?'current':''}">${done?'✓':i+1}</div>
+      <div class="topic-info">
+        <div class="topic-name">${lesson.title}</div>
+        <div class="topic-name-hi">${lesson.titleHi}</div>
+        <div class="topic-meta">${typeBadge(lesson.type)}<span class="topic-dur">🕐 ${lesson.duration}</span></div>
+      </div>
+      <div class="topic-arrow">›</div>
+    </div>`;
+  }).join('');
+  showPage('Module');
+}
+
+// ═══════════════════════════════════════════
+// LESSON
+// ═══════════════════════════════════════════
+function openLesson(lesson){
+  currentLesson=lesson;
+  document.getElementById('lessonViewTitle').textContent=lesson.title;
+  document.getElementById('lessonViewSub').textContent=lesson.titleHi;
+  if(lesson.type==='quiz'){openQuiz(lesson);return;}
+  const data=CONTENT[lesson.content];
+  if(!data){document.getElementById('lessonContent').innerHTML=`<div style="padding:24px;text-align:center;color:var(--text-muted)">Content coming soon...</div>`;showPage('Lesson');return;}
+  let html=`<div class="lesson-hero-band">
+    <div class="lesson-hero-emoji-wrap">${data.emoji}</div>
+    <h3>${data.titleEn}</h3><p>${data.titleHi}</p>
+  </div>`;
+  html+=buildAudioPlayer(lesson.content);
+  if(lesson.type==='video+audio')html+=buildVideoSection(lesson);
+  if(data.sections)data.sections.forEach(sec=>{ html+=renderSection(sec,lesson); });
+  html+=`<div class="lesson-cta">
+    <button class="btn-secondary" onclick="goModuleBack()">← Back</button>
+    <button class="btn-primary" id="completeLessonBtn" onclick="completeLesson('${lesson.id}')">
+      ${completedLessons[lesson.id]?'✅ Completed!':'Mark Complete ✓'}
+    </button>
+  </div>`;
+  document.getElementById('lessonContent').innerHTML=html;
+  if(data.sections&&data.sections.some(s=>s.type==='multimeter'))renderMultimeterSim();
+  showPage('Lesson');
+}
+
+function buildAudioPlayer(contentKey){
+  const script=AUDIO_SCRIPTS[contentKey];
+  if(!script)return'';
+  const bars=Array(26).fill(0).map((_,i)=>`<div class="wbar" style="height:${5+Math.abs(Math.sin(i*0.6))*12}px" id="wb_${contentKey}_${i}"></div>`).join('');
+  const preview=currentLang==='en'?script.en.substring(0,100):script.hi.substring(0,100);
+  return `<div class="audio-player-card">
+    <div class="audio-header">
+      <div class="audio-header-dot"></div>
+      <div class="audio-header-label">Audio Explanation / ऑडियो व्याख्या</div>
+      ${ttsSupported?`<div class="audio-tts-pill">🔊 Live TTS</div>`:``}
+    </div>
+    <div class="audio-body">
+      ${!ttsSupported?`<div class="tts-not-supported">⚠️ Audio not supported. Use Chrome or Edge. / Chrome या Edge use करें।</div>`:''}
+      <div class="audio-controls-row">
+        <button class="play-btn" id="playBtn_${contentKey}" onclick="speakThis('hi','${contentKey}',this,document.getElementById('waveEl_${contentKey}'))">▶</button>
+        <div class="waveform" id="waveEl_${contentKey}">${bars}</div>
+      </div>
+      <div class="audio-preview">"${preview}..."</div>
+      <div class="audio-controls-footer">
+        <span class="audio-ctrl-label">Lang:</span>
+        <button class="ctrl-btn" onclick="speakThis('hi','${contentKey}',document.getElementById('playBtn_${contentKey}'),document.getElementById('waveEl_${contentKey}'))">🇮🇳 Hindi</button>
+        <button class="ctrl-btn" onclick="speakThis('en','${contentKey}',document.getElementById('playBtn_${contentKey}'),document.getElementById('waveEl_${contentKey}'))">🇬🇧 English</button>
+        <span class="audio-ctrl-label" style="margin-left:4px">Speed:</span>
+        <button class="ctrl-btn active" data-rate="1" onclick="setSpeed(1)">1x</button>
+        <button class="ctrl-btn" data-rate="0.8" onclick="setSpeed(0.8)">0.8x</button>
+        <button class="ctrl-btn" data-rate="1.2" onclick="setSpeed(1.2)">1.2x</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function buildVideoSection(lesson){
+  const hasVideo=videoURLs[lesson.id];
+  return `<div class="video-block">
+    <div class="block-title">Video Demonstration / वीडियो प्रदर्शन</div>
+    <div class="video-player-card">
+      <div class="video-player-wrap" id="vidWrap_${lesson.id}">
+        ${hasVideo?`<video id="vid_${lesson.id}" controls style="width:100%;height:100%;object-fit:cover" src="${hasVideo}"></video>`:
+        `<div class="video-overlay" id="vidOverlay_${lesson.id}">
+          <div class="video-play-circle">▶</div>
+          <div class="video-title-ov">${lesson.title}</div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.4);text-align:center;margin-top:4px">Upload your training video below</div>
+        </div>`}
+      </div>
+      <div class="video-upload-row">
+        <label class="upload-btn" for="vidUp_${lesson.id}">📁 ${hasVideo?'Change Video':'Upload Video / वीडियो अपलोड करें'}</label>
+        <input type="file" id="vidUp_${lesson.id}" accept="video/*" style="display:none" onchange="handleVideoUpload('${lesson.id}',this)">
+        <span style="font-size:10px;color:var(--text-light)">${hasVideo?'✅ Video loaded':'MP4, MOV · Max 500MB'}</span>
+      </div>
+    </div>
+    <div class="video-prompt-box">
+      <div class="video-prompt-label">🎬 AI Video Script Prompt</div>
+      <div class="video-prompt-text" id="vpText_${lesson.id}">${getVideoPrompt(lesson)}</div>
+      <button class="copy-prompt-btn" onclick="copyPrompt('vpText_${lesson.id}')">📋 Copy Prompt</button>
+    </div>
+  </div>`;
+}
+
+function handleVideoUpload(lessonId,input){
+  const file=input.files[0];
+  if(!file)return;
+  if(file.size>500*1024*1024){alert('File too large. Max 500MB.');return;}
+  const url=URL.createObjectURL(file);
+  const wrap=document.getElementById('vidWrap_'+lessonId);
+  if(wrap)wrap.innerHTML=`<video controls style="width:100%;height:100%;object-fit:cover" src="${url}"></video>`;
+}
+
+function getVideoPrompt(lesson){
+  const p={
+    b1:`Create a 6-8 minute professional training video for EV scooter technicians.\n\nTOPIC: Battery Pack Structure and Introduction\nHINDI: बैटरी पैक की संरचना\n\nShow: (1) Physical EV scooter battery pack, (2) Series vs Parallel animation, (3) BMS close-up with labels, (4) Safety WARNING: no short circuit.\n\nLanguage: Hindi narration, English subtitles. Style: Professional workshop setting.`,
+    m1:`Create a 8-10 minute training video for EV technicians.\n\nTOPIC: BLDC Motor Fundamentals\nHINDI: BLDC मोटर की जानकारी\n\nShow: (1) Hub motor removed from wheel, (2) Stator windings U/V/W labeled, (3) Hall sensor wires H1/H2/H3, (4) Phase wire colors demo.\n\nLanguage: Hindi narration, English subtitles. Technical style.`,
+    c1:`Create a 6-8 minute training video for EV hub technicians.\n\nTOPIC: Charger Types and Dock Charging System\nHINDI: चार्जर के प्रकार\n\nShow: (1) Onboard charger unit, (2) Charging port close-up, (3) Dock charging station, (4) DANGER: wrong charger voltage demo.\n\nLanguage: Hindi narration, English subtitles. Hub/warehouse setting.`,
+    s1:`Create a 8-10 minute SAFETY training video — critical content.\n\nTOPIC: Electrical Safety and PPE for EV Technicians\nHINDI: ई-वी तकनीशियन सेफ्टी\n\nShow: (1) All 5 PPE items laid out, (2) Correct PPE wearing demo, (3) WRONG vs RIGHT behavior, (4) Emergency response steps, (5) Fire extinguisher types.\n\nLanguage: Hindi narration, English subtitles. URGENT safety tone.`
+  };
+  return p[lesson.id]||`Create a ${lesson.duration} professional training video for EV technicians.\n\nTOPIC: "${lesson.title}"\nHINDI: "${lesson.titleHi}"\n\nShow practical demonstrations with close-up shots. Language: Hindi narration, English subtitles. Professional workshop setting with good lighting.`;
+}
+
+function copyPrompt(elId){
+  const el=document.getElementById(elId);
+  if(el){navigator.clipboard.writeText(el.textContent).then(()=>{alert('Prompt copied! 📋\n\nPaste in: HeyGen, InVideo, Runway, CapCut or any AI video tool.');}).catch(()=>{alert('Select and copy the text manually.');});}
+}
+
+// ═══════════════════════════════════════════
+// CONTENT SECTIONS
+// ═══════════════════════════════════════════
+function renderSection(sec,lesson){
+  let html=`<div class="content-block"><div class="block-title">${sec.title}</div>`;
+  if(sec.type==='info'){
+    sec.items.forEach(item=>{
+      const cls={'hl':'hl','warn':'warn','danger':'danger','success':'success'}[item.style]||'';
+      const tagCls={'hl':'info','warn':'warn','danger':'danger','success':'success'}[item.style]||'info';
+      html+=`<div class="info-card ${cls}">
+        <div class="card-tag ${tagCls}">${item.label}</div>
+        ${currentLang!=='en'?`<div class="card-text-hi">${item.hi}</div>`:''}
+        ${currentLang!=='hi'?`<div class="card-text">${item.en}</div>`:''}
+      </div>`;
+    });
+  } else if(sec.type==='steps'){
+    html+='<div class="step-list">';
+    sec.steps.forEach((step,i)=>{
+      html+=`<div class="step-item"><div class="step-num">${i+1}</div><div class="step-text">
+        ${currentLang!=='en'?`<strong style="display:block;color:var(--text-primary)">${step.hi}</strong>`:''}
+        ${currentLang!=='hi'?`<span style="color:var(--text-secondary)">${step.en}</span>`:''}
+      </div></div>`;
+    });
+    html+='</div>';
+  } else if(sec.type==='checklist'){
+    html+='<div class="checklist">';
+    sec.items.forEach((item,idx)=>{
+      const checked=checklistState[lesson.content]&&checklistState[lesson.content][idx];
+      html+=`<div class="check-item ${checked?'checked':''}" onclick="toggleCheck('${lesson.content}',${idx},this)">
+        <div class="check-box">${checked?'✓':''}</div>
+        <div class="check-label">
+          ${currentLang!=='en'?`<span style="font-weight:600">${item.hi}</span>`:''}
+          ${currentLang!=='hi'?`<small>${item.en}</small>`:''}
+        </div>
+      </div>`;
+    });
+    html+='</div>';
+  } else if(sec.type==='multimeter'){
+    html+='<div id="mmSimWrap"><div style="padding:20px;text-align:center;color:var(--text-muted)">Loading simulator...</div></div>';
+  }
+  return html+'</div>';
+}
+
+function renderMultimeterSim(){
+  const wrap=document.getElementById('mmSimWrap');
+  if(!wrap)return;
+  const modes=[
+    {sym:'V⎓',label:'DC Volt',vals:{'Battery 48V':'47.8','Battery 72V':'71.2','Controller in':'71.0','12V aux':'12.4'},unit:'V'},
+    {sym:'V~',label:'AC Volt',vals:{'Charger input':'228.5','Wall socket':'229.1'},unit:'VAC'},
+    {sym:'Ω',label:'Resistance',vals:{'Phase U-V':'0.08','Phase V-W':'0.08','Phase W-U':'0.09','Open wire':'OL','Good fuse':'0.1'},unit:'Ω'},
+    {sym:'🔔',label:'Continuity',vals:{'Good wire':'BEEP 🔔','Broken wire':'---','Fuse OK':'BEEP 🔔','Blown fuse':'---'},unit:''},
+    {sym:'SIG',label:'Throttle',vals:{'Idle':'0.85','Half throttle':'2.5','Full throttle':'4.15','Faulty sensor':'0.0'},unit:'V'}
+  ];
+  let activeMode=0;
+  wrap.innerHTML=`<div class="mm-sim-wrap">
+    <div class="mm-mode-label">MODE: <span id="mmModeLabel">${modes[0].sym} — DC Volt</span></div>
+    <div class="mm-display" id="mmDisplay">---</div>
+    <div class="mm-btn-row">${modes.map((m,i)=>`<button class="mm-btn ${i===0?'active':''}" id="mmb${i}" onclick="setMMMode(${i})">${m.sym}<br><span style="font-size:9px">${m.label}</span></button>`).join('')}</div>
+    <div class="mm-meas-label">Measurement point / मापने की जगह:</div>
+    <div class="mm-btn-row" id="mmMeasBtns"></div>
+    <div class="mm-probe-note">🔴 Red: + terminal · ⚫ Black: − / GND</div>
+  </div>`;
+  window.setMMMode=function(i){
+    activeMode=i;
+    document.querySelectorAll('[id^=mmb]').forEach(b=>b.classList.remove('active'));
+    document.getElementById('mmb'+i).classList.add('active');
+    document.getElementById('mmModeLabel').textContent=modes[i].sym+' — '+modes[i].label;
+    document.getElementById('mmDisplay').textContent='---';
+    document.getElementById('mmDisplay').style.color='#00FF41';
+    document.getElementById('mmMeasBtns').innerHTML=Object.entries(modes[i].vals).map(([k,v])=>
+      `<button class="mm-btn" onclick="setMMVal('${v}','${modes[i].unit}')">${k}</button>`).join('');
+  };
+  window.setMMVal=function(v,u){
+    const d=document.getElementById('mmDisplay');
+    d.textContent=v+(v==='---'||v.includes('BEEP')||v==='OL'?'':' '+u);
+    d.style.color=(v==='---'||v==='OL')?'#FF4444':v.includes('BEEP')?'#00FF41':'#00FF41';
+    d.style.fontSize=v.length>8?'20px':'32px';
+  };
+  window.setMMMode(0);
+}
+
+function toggleCheck(key,idx,el){
+  if(!checklistState[key])checklistState[key]={};
+  checklistState[key][idx]=!checklistState[key][idx];
+  el.classList.toggle('checked',checklistState[key][idx]);
+  el.querySelector('.check-box').textContent=checklistState[key][idx]?'✓':'';
+  localStorage.setItem('ev_checklists',JSON.stringify(checklistState));
+}
+
+// ═══════════════════════════════════════════
+// QUIZ
+// ═══════════════════════════════════════════
+function openQuiz(lesson){
+  currentQuiz=QUIZZES[lesson.content];
+  if(!currentQuiz)return;
+  currentQuizQ=0;quizAnswered=new Array(currentQuiz.questions.length).fill(null);
+  document.getElementById('quizTitle').textContent=currentQuiz.title;
+  document.getElementById('quizSub').textContent=currentQuiz.titleHi;
+  renderQuizQ();showPage('Quiz');
+}
+function renderQuizQ(){
+  const qc=document.getElementById('quizContent');
+  if(currentQuizQ>=currentQuiz.questions.length){
+    const correct=quizAnswered.filter((a,i)=>a===currentQuiz.questions[i].correct).length;
+    const pct=Math.round((correct/currentQuiz.questions.length)*100);
+    const passed=pct>=70;
+    qc.innerHTML=`<div class="quiz-score-card">
+      <div style="font-size:40px;margin-bottom:12px">${passed?'🎉':'📚'}</div>
+      <div class="quiz-score-pct">${pct}%</div>
+      <div class="quiz-score-sub">${correct}/${currentQuiz.questions.length} correct · सही</div>
+      <div class="quiz-score-status" style="color:${passed?'var(--z-green-dark)':'#B45309'}">${passed?'Passed! पास हो गए! ✅':'Need More Study / और पढ़ाई करें'}</div>
+      <div style="font-size:11px;color:var(--text-muted);margin-top:6px">Minimum 70% to pass / पास के लिए minimum 70%</div>
+      <div style="display:flex;gap:8px;margin-top:20px">
+        <button class="btn-secondary" style="flex:1" onclick="goModuleBack()">← Modules</button>
+        <button class="btn-primary" style="flex:1" onclick="retryQuiz()">Retry / दोबारा</button>
+      </div>
+    </div>`;
+    if(passed&&currentLesson)completeLesson(currentLesson?.id||'quiz',true);
+    return;
+  }
+  const q=currentQuiz.questions[currentQuizQ];
+  const answered=quizAnswered[currentQuizQ];
+  qc.innerHTML=`<div class="quiz-q-wrap">
+    <div class="quiz-num">Question ${currentQuizQ+1} of ${currentQuiz.questions.length}</div>
+    ${currentLang!=='en'?`<div class="quiz-question">${q.qHi}</div>`:''}
+    ${currentLang!=='hi'?`<div class="${currentLang==='bi'?'quiz-question-hi':'quiz-question'}">${q.q}</div>`:''}
+    <div class="quiz-options">${q.options.map((opt,i)=>{
+      let cls='';
+      if(answered!==null){if(i===q.correct)cls='correct';else if(i===answered)cls='wrong';}
+      const icon=answered===null?'○':i===q.correct?'✅':i===answered?'❌':'○';
+      return `<div class="quiz-opt ${cls}" onclick="${answered===null?`answerQ(${i})`:''}">
+        <span class="quiz-opt-icon">${icon}</span>${opt}</div>`;
+    }).join('')}</div>
+    ${answered!==null?`<div class="quiz-feedback ${answered===q.correct?'correct':'wrong'}">
+      <strong>${answered===q.correct?'✅ Correct! सही!':'❌ Wrong / गलत'}</strong><br>${q.explanation}</div>
+      <button class="btn-primary" style="width:100%;margin-top:12px" onclick="nextQ()">
+        ${currentQuizQ+1<currentQuiz.questions.length?'Next / अगला →':'Results / परिणाम →'}</button>`:''}
+  </div>`;
+}
+function answerQ(i){quizAnswered[currentQuizQ]=i;renderQuizQ();}
+function nextQ(){currentQuizQ++;renderQuizQ();}
+function retryQuiz(){currentQuizQ=0;quizAnswered=new Array(currentQuiz.questions.length).fill(null);renderQuizQ();}
+
+// ═══════════════════════════════════════════
+// PROGRESS
+// ═══════════════════════════════════════════
+function completeLesson(id,silent){
+  if(!completedLessons[id]){
+    completedLessons[id]=true;
+    localStorage.setItem('ev_completed',JSON.stringify(completedLessons));
+    const mod=MODULES.find(m=>m.lessons.some(l=>l.id===id));
+    if(mod&&!silent&&mod.lessons.every(l=>completedLessons[l.id]))showBadge(mod.badge);
+    updateTopProgress();renderProgress();renderHome();
+  }
+  const btn=document.getElementById('completeLessonBtn');
+  if(btn)btn.textContent='✅ Completed!';
+}
+function updateTopProgress(){
+  const total=MODULES.reduce((s,m)=>s+m.lessons.length,0);
+  const done=Object.keys(completedLessons).length;
+  document.getElementById('topProgress').style.width=Math.round((done/total)*100)+'%';
+}
+function showBadge(badge){
+  const p=document.getElementById('badgePopup');
+  document.getElementById('bpIcon').textContent=badge.icon;
+  document.getElementById('bpName').textContent=badge.name;
+  p.classList.add('show');setTimeout(()=>p.classList.remove('show'),4000);
+}
+function renderProgress(){
+  const c=document.getElementById('progressContent');
+  if(!c)return;
+  const total=MODULES.reduce((s,m)=>s+m.lessons.length,0);
+  const done=Object.keys(completedLessons).length;
+  const pct=Math.round((done/total)*100);
+  let html=`<div class="progress-overview">
+    <div style="font-size:11px;font-weight:700;color:rgba(0,200,83,0.6);letter-spacing:2px;text-transform:uppercase;margin-bottom:6px">Overall Progress</div>
+    <div class="progress-pct">${pct}%</div>
+    <div class="progress-label">${done}/${total} lessons completed</div>
+    <div class="progress-bar-big"><div class="progress-bar-big-fill" style="width:${pct}%"></div></div>
+  </div>
+  <div class="section-label"><span class="section-label-text">Module Progress</span></div>
+  <div class="module-progress-row">`;
+  MODULES.forEach(m=>{
+    const d=m.lessons.filter(l=>completedLessons[l.id]).length;
+    const p2=Math.round((d/m.lessons.length)*100);
+    html+=`<div class="mod-prog-card">
+      <div class="mod-prog-top">
+        <span class="mod-prog-icon">${m.icon}</span>
+        <div class="mod-prog-info">
+          <div class="mod-prog-name">${m.name}</div>
+          <div class="mod-prog-name-hi">${m.nameHi}</div>
+        </div>
+        <div class="mod-prog-count">${p2===100?'🏆':''} ${d}/${m.lessons.length}</div>
+      </div>
+      <div class="mod-prog-track"><div class="mod-prog-fill" style="width:${p2}%;background:${m.color}"></div></div>
+      ${p2===100?`<div style="font-size:10px;color:var(--z-green-dark);margin-top:6px;font-weight:600">✅ ${m.badge.name}</div>`:''}
+    </div>`;
+  });
+  html+=`</div><div class="badges-row">
+    <div class="badges-title">Badges Earned / बैज</div>
+    <div class="badges-grid">${MODULES.map(m=>{
+      const earned=m.lessons.every(l=>completedLessons[l.id]);
+      return `<div class="badge-card ${earned?'earned':''}">
+        <div class="badge-icon-wrap">${m.badge.icon}</div>
+        <div class="badge-name">${m.badge.name}</div>
+        ${earned?`<div style="font-size:9px;color:var(--z-green);margin-top:4px;font-weight:700">EARNED ✓</div>`:'<div style="font-size:9px;color:var(--text-light);margin-top:4px">Complete module to earn</div>'}
+      </div>`;
+    }).join('')}</div>
+  </div><div style="height:24px"></div>`;
+  c.innerHTML=html;
+}
+
+// ═══════════════════════════════════════════
+// TOOLS
+// ═══════════════════════════════════════════
+function renderTools(){
+  const c=document.getElementById('toolsContent');
+  if(!c)return;
+  c.innerHTML=`<div style="padding:14px 0 0">
+    <div class="section-label"><span class="section-label-text">Quick Reference / त्वरित संदर्भ</span></div>
+    <div class="tool-grid">
+      <div class="tool-card" onclick="showTool('ohm')"><div class="tool-icon">⚡</div><div class="tool-name">Ohm's Law</div><div class="tool-name-hi">ओम का नियम</div></div>
+      <div class="tool-card" onclick="showTool('voltage')"><div class="tool-icon">🔋</div><div class="tool-name">Battery Voltages</div><div class="tool-name-hi">बैटरी वोल्टेज</div></div>
+      <div class="tool-card" onclick="showTool('faults')"><div class="tool-icon">🚨</div><div class="tool-name">Fault Codes</div><div class="tool-name-hi">खराबी कोड</div></div>
+      <div class="tool-card" onclick="showTool('wiring')"><div class="tool-icon">🎨</div><div class="tool-name">Wire Colors</div><div class="tool-name-hi">वायर रंग गाइड</div></div>
+      <div class="tool-card" onclick="showTool('safety')"><div class="tool-icon">🛡️</div><div class="tool-name">Safety Rules</div><div class="tool-name-hi">सेफ्टी नियम</div></div>
+      <div class="tool-card" onclick="showTool('tts_test')"><div class="tool-icon">🔊</div><div class="tool-name">Test Audio</div><div class="tool-name-hi">ऑडियो टेस्ट</div></div>
+    </div>
+    <div class="tool-detail-wrap" id="toolDetail"></div>
+  </div>`;
+}
+function showTool(tool){
+  const d=document.getElementById('toolDetail');
+  const tools={
+    ohm:`<div class="info-card hl">
+      <div class="card-tag info">⚡ Ohm's Law / ओम का नियम</div>
+      <div style="font-size:36px;font-weight:900;text-align:center;padding:12px;color:var(--z-green);letter-spacing:-1px">V = I × R</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center;font-size:12px;margin-bottom:12px">
+        <div style="background:var(--gray-50);border-radius:8px;padding:8px"><div style="font-size:18px;font-weight:800;color:var(--z-green)">V</div>Voltage<br><span style="font-size:10px;color:var(--text-muted)">वोल्टेज</span></div>
+        <div style="background:var(--gray-50);border-radius:8px;padding:8px"><div style="font-size:18px;font-weight:800;color:var(--z-green)">I</div>Current<br><span style="font-size:10px;color:var(--text-muted)">करंट</span></div>
+        <div style="background:var(--gray-50);border-radius:8px;padding:8px"><div style="font-size:18px;font-weight:800;color:var(--z-green)">R</div>Resistance<br><span style="font-size:10px;color:var(--text-muted)">रेज़िस्टेंस</span></div>
+      </div>
+      <div class="card-text" style="text-align:center">72V ÷ 20A = 3.6Ω &nbsp;|&nbsp; 48V ÷ 15A = 3.2Ω</div>
+    </div>`,
+    voltage:`<div class="info-card">
+      <div class="card-tag info">🔋 Battery Voltage Reference</div>
+      <table class="ref-table"><tr><th>Pack</th><th>Full Charge</th><th>Nominal</th><th>Min</th></tr>
+        ${[['36V','42V','36V','30V'],['48V','54.6V','48V','40V'],['60V','67.2V','60V','50V'],['72V','84V','72V','60V'],['96V','109V','96V','80V']]
+          .map(r=>`<tr><td><strong>${r[0]}</strong></td><td style="color:var(--z-green-dark)">${r[1]}</td><td>${r[2]}</td><td style="color:#991B1B">${r[3]}</td></tr>`).join('')}
+      </table>
+    </div>`,
+    faults:`<div class="info-card">
+      <div class="card-tag danger">🚨 Fault Code Reference</div>
+      ${[['E01','Battery Voltage Low','बैटरी voltage कम'],['E02','Battery Overvoltage','Battery ज़्यादा voltage'],['E03','Motor Fault','मोटर खराबी'],['E04','Controller Fault','कंट्रोलर खराबी'],['E05','Controller Overheat','कंट्रोलर गर्म'],['E06','Hall Sensor Error','हॉल सेंसर गड़बड़'],['E07','Throttle Error','थ्रॉटल गड़बड़'],['E08','Brake Error','ब्रेक गड़बड़'],['E09','BMS Fault','BMS खराबी'],['E10','Charger Fault','चार्जर खराबी']]
+        .map(([c,en,hi])=>`<div class="fault-row"><span class="fault-code">${c}</span><span class="fault-hi">${hi}</span><span class="fault-en">${en}</span></div>`).join('')}
+    </div>`,
+    wiring:`<div class="info-card">
+      <div class="card-tag info">🎨 Wire Color Guide / वायर रंग गाइड</div>
+      ${[['#EF4444','Red / लाल','Positive (+), Battery +'],['#111','Black / काला','Negative (−), Ground, GND'],['#EAB308','Yellow / पीला','Phase W (Motor)'],['#3B82F6','Blue / नीला','Phase V (Motor)'],['#22C55E','Green / हरा','Phase U (Motor)'],['#92400E','Brown / भूरा','Hall sensor VCC (+5V)'],['#E5E7EB','White / सफेद','Hall signal H1/H2/H3'],['#A855F7','Purple / बैंगनी','Hall sensor GND']]
+        .map(([c,n,d])=>`<div class="wire-row"><div class="wire-swatch" style="background:${c};border-color:rgba(0,0,0,0.15)"></div><span style="min-width:100px;font-weight:600">${n}</span><span style="color:var(--text-muted)">${d}</span></div>`).join('')}
+      <div style="font-size:9.5px;color:var(--text-light);margin-top:8px">⚠️ Verify with vehicle wiring diagram! / Vehicle diagram से verify करें!</div>
+    </div>`,
+    safety:`<div class="info-card danger">
+      <div class="card-tag danger">🛡️ Safety Quick Rules</div>
+      ${[['Live battery पर कभी काम नहीं','Never work on live battery'],['पहले main switch disconnect करो','Always disconnect main switch first'],['1000V rated gloves अनिवार्य','1000V rated gloves mandatory'],['Power off के बाद 2 मिनट (caps)','Wait 2 min after power off (caps)'],['Electrical के पास पानी नहीं','No water near electrical parts'],['Li-ion fire: सिर्फ CO2, पानी नहीं','Li-ion fire: CO2 only, NO water'],['Shock: पहले power disconnect','Shock: disconnect power first']]
+        .map(([h,e])=>`<div class="safety-rule-row"><div class="safety-rule-hi">${h}</div><div class="safety-rule-en">${e}</div></div>`).join('')}
+    </div>`,
+    tts_test:`<div class="info-card hl">
+      <div class="card-tag info">🔊 Audio Test / ऑडियो टेस्ट</div>
+      ${ttsSupported?
+        `<div style="color:var(--z-green-dark);font-size:12px;font-weight:600;margin-bottom:12px">✅ Audio supported! / आवाज़ support है!</div>
+         <div style="display:flex;gap:8px;flex-wrap:wrap">
+           <button class="ctrl-btn" onclick="speakText('नमस्ते! ज़िप्प इलेक्ट्रिक ई-वी तकनीशियन प्रशिक्षण में आपका स्वागत है।','hi',this,null)" style="padding:8px 14px">▶ Hindi Test</button>
+           <button class="ctrl-btn" onclick="speakText('Hello! Welcome to Zypp Electric EV Technician Training Module.','en',this,null)" style="padding:8px 14px">▶ English Test</button>
+         </div>
+         <div style="font-size:10px;color:var(--text-muted);margin-top:10px">For best Hindi audio, use Chrome on Android. / बेहतरीन Hindi audio के लिए Chrome on Android use करें।</div>`
+        :`<div class="tts-not-supported">Audio not supported. Use Chrome on Android, iOS Safari, or Chrome Desktop for voice.</div>`}
+    </div>`
+  };
+  d.innerHTML=tools[tool]||'<p style="color:var(--text-muted);padding:16px">Coming soon...</p>';
+  d.scrollIntoView({behavior:'smooth'});
+}
+
+// ═══════════════════════════════════════════
+// VIDEO PROMPTS
+// ═══════════════════════════════════════════
+function renderVideoPromptsPage(){
+  const c=document.getElementById('videoPromptsContent');
+  if(!c)return;
+  let html=`<div class="vp-how-card">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+      <div style="font-size:28px">🎬</div>
+      <div>
+        <div style="font-size:14px;font-weight:700;color:var(--text-primary)">How to Create Training Videos</div>
+        <div style="font-size:11px;color:var(--text-muted)">AI tools se professional videos banayein / वीडियो बनाने की गाइड</div>
+      </div>
+    </div>
+    <div class="vp-tools-grid">
+      <div class="vp-tool-pill"><div class="vp-tool-name">🎭 HeyGen.com</div><div class="vp-tool-desc">AI avatar, Hindi voice</div></div>
+      <div class="vp-tool-pill"><div class="vp-tool-name">🎥 InVideo.io</div><div class="vp-tool-desc">Hindi narration, templates</div></div>
+      <div class="vp-tool-pill"><div class="vp-tool-name">🎞️ Runway.ml</div><div class="vp-tool-desc">Text to video</div></div>
+      <div class="vp-tool-pill"><div class="vp-tool-name">📱 CapCut</div><div class="vp-tool-desc">Free, easy, Hindi subtitles</div></div>
+    </div>
+  </div>
+  <div class="vp-steps-row">
+    <div class="vp-step"><div class="vp-step-num">1</div><div class="vp-step-text">Copy the prompt below</div></div>
+    <div class="vp-step"><div class="vp-step-num">2</div><div class="vp-step-text">Paste in AI video tool</div></div>
+    <div class="vp-step"><div class="vp-step-num">3</div><div class="vp-step-text">Upload in lesson</div></div>
+  </div>
+  <div class="section-label" style="margin-top:16px"><span class="section-label-text">Video Prompts for Each Lesson</span></div>`;
+  const videoLessons=[
+    {id:'b1',module:'Battery & BMS',title:'Battery Pack Introduction',prompt:`PROMPT FOR AI VIDEO TOOL:\n\nCreate a 6-8 minute professional training video for EV scooter technicians at a repair hub.\n\nTOPIC: Battery Pack Structure and Introduction\nHINDI TOPIC: बैटरी पैक की संरचना और परिचय\n\nSCRIPT/NARRATION (Hindi with English subtitles):\n"नमस्ते! आज हम सीखेंगे ई-वी बैटरी पैक के बारे में। एक बैटरी पैक कई cells से बना होता है। Series connection से voltage बढ़ती है, parallel से capacity। 20S4P का मतलब है 20 cells series में और 4 parallel में। हर Li-ion cell 3.6V देती है।"\n\nVISUAL REQUIREMENTS:\n1. Physical EV scooter battery pack (open case showing cells)\n2. Animation: cells in series → voltage adds up\n3. Animation: cells in parallel → capacity adds up\n4. Close-up of BMS circuit board with labels\n5. WARNING: red X on short circuit\n\nSTYLE: Professional workshop, good lighting, green tech color scheme\nLANGUAGE: Hindi narration, English subtitles\nDURATION: 6-8 minutes`},
+    {id:'m1',module:'Motor & Controller',title:'BLDC Motor Fundamentals',prompt:`PROMPT FOR AI VIDEO TOOL:\n\nCreate an 8-10 minute training video for EV technicians.\n\nTOPIC: BLDC Motor - How It Works\nHINDI TOPIC: BLDC मोटर कैसे काम करता है\n\nSCRIPT/NARRATION:\n"BLDC motor में कोई brush नहीं होती। इसके तीन भाग हैं: Stator में copper windings होती हैं - तीन phases U, V, W। Rotor में permanent magnets होते हैं। Hall sensors - H1, H2, H3 - rotor की position detect करते हैं।"\n\nVISUAL REQUIREMENTS:\n1. Hub motor removed from EV scooter wheel\n2. Cutaway 3D animation: stator windings (U/V/W colored), rotor magnets, hall sensors\n3. Animation of magnetic field rotation\n4. Close-up of hall sensor wires (5-pin connector)\n5. Phase wire colors demo (U=green, V=blue, W=yellow)\n\nSTYLE: Technical, clean, 3D animations\nLANGUAGE: Hindi narration, English subtitles`},
+    {id:'c1',module:'Charger & Dock',title:'Charger Types & Dock System',prompt:`PROMPT FOR AI VIDEO TOOL:\n\nCreate a 6-8 minute training video for EV hub technicians.\n\nTOPIC: EV Charger Types and Dock Charging System\nHINDI TOPIC: ई-वी चार्जर के प्रकार\n\nSCRIPT/NARRATION:\n"ई-वी scooters में दो chargers होते हैं। पहला - Onboard charger जो scooter में built-in है। दूसरा - Dock charger जो station पर होता है। ध्यान रखो - गलत charger कभी मत लगाओ।"\n\nVISUAL REQUIREMENTS:\n1. Onboard charger unit with AC input and DC output labels\n2. Charging port close-up with connector pins labeled\n3. Dock charging station at a hub\n4. Animation: power flow grid → dock → battery\n5. DANGER: wrong charger voltage warning\n\nSTYLE: Hub/warehouse setting, safety-focused\nLANGUAGE: Hindi narration, English subtitles`},
+    {id:'s1',module:'Electrical Safety',title:'PPE & Electrical Safety',prompt:`PROMPT FOR AI VIDEO TOOL:\n\nCreate a 8-10 minute SAFETY training video. CRITICAL SAFETY CONTENT.\n\nTOPIC: Electrical Safety and PPE for EV Technicians\nHINDI TOPIC: ई-वी तकनीशियन के लिए इलेक्ट्रिकल सेफ्टी\n\nSCRIPT/NARRATION:\n"Electrical safety सबसे ज़रूरी है। बिना PPE कभी काम मत करो। पाँच ज़रूरी items: 1000V rated insulated gloves, safety glasses, safety shoes, insulated tools, non-conductive mat।"\n\nVISUAL REQUIREMENTS:\n1. All 5 PPE items laid out clearly labeled\n2. Demo: technician putting on each PPE item correctly\n3. WRONG (red X): touching battery without gloves\n4. RIGHT (green checkmark): proper PPE, proper disconnect\n5. Emergency simulation: shock response steps animated\n6. Fire extinguisher: CO2 (green) vs water (red X on Li-ion)\n\nSTYLE: Serious, safety-focused, red/green coding for wrong/right\nLANGUAGE: Hindi narration, English subtitles, URGENT tone`}
+  ];
+  videoLessons.forEach(vl=>{
+    html+=`<div class="vp-prompt-card">
+      <div class="vp-prompt-head">
+        <span style="font-size:22px">🎬</span>
+        <div style="flex:1">
+          <div class="vp-prompt-module">${vl.module}</div>
+          <div class="vp-prompt-title">${vl.title}</div>
+        </div>
+      </div>
+      <div class="vp-prompt-text" id="vp_${vl.id}">${vl.prompt}</div>
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <button class="copy-prompt-btn" onclick="copyPrompt('vp_${vl.id}')">📋 Copy Prompt</button>
+      </div>
+    </div>`;
+  });
+  html+='<div style="height:24px"></div>';
+  c.innerHTML=html;
+}
+</script>
+</body>
+</html>
